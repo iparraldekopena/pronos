@@ -991,7 +991,7 @@
       <div class="admin-grid">
         <div class="field-group">
           <label for="adm-num">N° du pronostic</label>
-          <input id="adm-num" type="number" min="1" step="1" placeholder="17" />
+          <input id="adm-num" type="number" min="1" step="1" placeholder="18" />
         </div>
 
         <div class="field-group">
@@ -1499,7 +1499,7 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-" }
     ];
 
-    // Matchs 1 à 12 + Match 13 + Match 14 + Match 15 (Kopa) + Match 16 (Liga - Real Madrid)
+    // Matchs 1 à 14 terminés + Match 15 (Kopa) + Match 16 (Liga - Real Madrid) + Match 17 (Liga - Rayo Vallecano)
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1514,11 +1514,12 @@
       { id: "m11", num: 11, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL SOCIEDAD", finished: true, started: true, fh: 2, fa: 1 },
       { id: "m12", num: 12, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "OSASUNA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 1, fa: 1 },
       { id: "m13", num: 13, comp: "Liga", dayName: "Vendredi", date: "20 Novembre 2026", time: "21:00", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "RCD ESPANYOL", finished: true, started: true, fh: 0, fa: 1 },
-      { id: "m14", num: 14, comp: "Liga", dayName: "Samedi", date: "28 Novembre 2026", time: "16:15", stadium: "La Rosaleda - Malaga", home: "MALAGA CF", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-11-28T16:15:00+01:00", fh: null, fa: null },
+      { id: "m14", num: 14, comp: "Liga", dayName: "Samedi", date: "28 Novembre 2026", time: "16:15", stadium: "La Rosaleda - Malaga", home: "MALAGA CF", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-11-28T16:15:00+01:00", fh: 3, fa: 4 },
       { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-01T21:00:00+01:00", fh: null, fa: null },
       { id: "m16", num: 16, comp: "Liga", dayName: "Dimanche", date: "6 Décembre 2026", time: "16:15", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL MADRID", finished: false, started: false, kickoffIso: "2026-12-06T16:15:00+01:00", fh: null, fa: null },
-      { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso : "2026-12-09T20:00:00+01:00", fh: null, fa: null }
-];
+      { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre 2026", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-09T20:00:00+01:00", fh: null, fa: null }
+    ];
+
     // Palmarès : les 3 premiers de chaque saison (de 2025/26 à 2016/17)
     window.PALM = [
       {
@@ -1606,6 +1607,16 @@
     // Articles du Blog de la Peña
     window.BLOG_POSTS = [
       {
+        id: "post-7",
+        numLabel: "#07",
+        tone: "crimson",
+        tag: "Le Flop de la journée",
+        date: "Pronostic n° 14 • La Rosaleda",
+        title: "Sept buts à La Rosaleda et des nerfs à vif jusqu'au bout (3 - 4)",
+        body: "Après la douche froide du 13e pronostic à San Mamés, le déplacement à Málaga a offert un scénario renversant : l'Athletic a frappé quatre fois en première période par Oihan Sancet, Alejandro Berenguer, Nico Williams et Hugo Rincón, avant de résister au réveil des locaux emmenés par Jens Cajuste et un doublé d'Adrián Niño en seconde mi-temps.",
+        highlight: "Quatre buts encaissés avant la pause pour Málaga, puis un final haletant jusqu'au coup de sifflet final (3 - 4)."
+      },
+      {
         id: "post-6",
         numLabel: "#06",
         tone: "emerald",
@@ -1671,7 +1682,7 @@
       const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
       const nextOpen = sorted.find(m => !m.finished);
       if (nextOpen) return nextOpen.id;
-      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m14";
+      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m15";
     }
 
     let currentUser = null;
@@ -1824,7 +1835,7 @@
         return;
       }
 
-      const newId = `m${num}-${Date.now().toString(36)}`;
+      const newId = `m${num}`;
       const newMatch = {
         id: newId,
         num: num,
