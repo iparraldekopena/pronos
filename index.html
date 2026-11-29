@@ -1131,7 +1131,7 @@
   </div>
 
   <script>
-    window.DB_URL = window.DB_URL || "";
+    window.DB_URL = window.DB_URL || "https://iparraldeko-pena-default-rtdb.europe-west1.firebasedatabase.app/pena.json";
     window.LOGO_SRC = window.LOGO_SRC || "logo-pena.jpg";
 
     // Règle de points :
@@ -1931,11 +1931,14 @@
     async function loadRemoteData() {
       if (!window.DB_URL) return;
       try {
-        const res = await fetch(window.DB_URL + "?t=" + Date.now());
+        const sep = window.DB_URL.includes("?") ? "&" : "?";
+        const res = await fetch(window.DB_URL + sep + "t=" + Date.now());
         if (res.ok) {
           const json = await res.json();
           if (json && typeof json === "object") {
             remoteData = { preds: json.preds || {} };
+          } else {
+            remoteData = { preds: {} };
           }
         }
       } catch (e) {
@@ -1943,16 +1946,36 @@
       }
     }
 
-    async function saveRemoteData() {
-      if (!window.DB_URL) return;
+    async function saveSinglePred(matchId, memberCode, hNum, aNum) {
+      if (!remoteData.preds || typeof remoteData.preds !== "object") {
+        remoteData.preds = {};
+      }
+      if (!remoteData.preds[matchId] || typeof remoteData.preds[matchId] !== "object") {
+        remoteData.preds[matchId] = {};
+      }
+      remoteData.preds[matchId][memberCode] = { h: hNum, a: aNum };
+
+      if (!window.DB_URL) return true;
+
       try {
-        await fetch(window.DB_URL, {
-          method: "PUT",
+        const patchPayload = {
+          preds: {
+            [matchId]: {
+              [memberCode]: { h: hNum, a: aNum }
+            }
+          }
+        };
+        const res = await fetch(window.DB_URL, {
+          method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(remoteData)
+          body: JSON.stringify(patchPayload)
         });
+        if (!res.ok) return false;
+        await loadRemoteData();
+        return true;
       } catch (e) {
         console.warn("Erreur sauvegarde base :", e);
+        return false;
       }
     }
 
@@ -2000,11 +2023,7 @@
         currentUser = { ...found, isAdmin: false };
       }
 
-      try {
-        await loadRemoteData();
-      } catch (e) {
-        console.warn("Connexion sans base distante :", e);
-      }
+      await loadRemoteData();
 
       currentMatchId = getDefaultMatchId();
 
@@ -2073,8 +2092,10 @@
       sel.value = currentMatchId;
     }
 
-    window.showMatch = function(matchId) {
+    window.showMatch = async function(matchId) {
       currentMatchId = matchId;
+      await loadRemoteData();
+
       const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
       document.getElementById("match-select").value = m.id;
       document.getElementById("th-prono").textContent = `PRONO N° ${m.num}`;
@@ -2187,7 +2208,7 @@
       const m = window.MATCHES.find(x => x.id === currentMatchId) || window.MATCHES[0];
       if (isMatchStarted(m)) {
         okEl.textContent = "Le match a commencé : les pronostics sont fermés.";
-        window.showMatch(m.id);
+        await window.showMatch(m.id);
         return;
       }
 
@@ -2198,17 +2219,11 @@
         return;
       }
 
-      if (!remoteData.preds[currentMatchId]) {
-        remoteData.preds[currentMatchId] = {};
-      }
-      remoteData.preds[currentMatchId][currentUser.code] = {
-        h: Number(hVal),
-        a: Number(aVal)
-      };
-
-      await saveRemoteData();
-      okEl.textContent = "Prono enregistré !";
-      window.showMatch(m.id);
+      const saved = await saveSinglePred(currentMatchId, currentUser.code, Number(hVal), Number(aVal));
+      await window.showMatch(m.id);
+      okEl.textContent = saved
+        ? "Prono enregistré dans Firebase !"
+        : "Enregistré localement (vérifie les règles Firebase si besoin).";
     };
 
     function renderLeaderboard(matchObj) {
