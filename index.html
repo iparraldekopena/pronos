@@ -1928,6 +1928,12 @@
       return { rows, rankMap, scoredUpTo, targetNum };
     }
 
+    function getPlayerPredUrl(matchId, memberCode) {
+      if (!window.DB_URL) return "";
+      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+      return `${cleanBase}/preds/${encodeURIComponent(matchId)}/${encodeURIComponent(memberCode)}.json`;
+    }
+
     async function loadRemoteData() {
       if (!window.DB_URL) return;
       try {
@@ -1955,20 +1961,14 @@
       }
       remoteData.preds[matchId][memberCode] = { h: hNum, a: aNum };
 
-      if (!window.DB_URL) return true;
+      const targetUrl = getPlayerPredUrl(matchId, memberCode);
+      if (!targetUrl) return true;
 
       try {
-        const patchPayload = {
-          preds: {
-            [matchId]: {
-              [memberCode]: { h: hNum, a: aNum }
-            }
-          }
-        };
-        const res = await fetch(window.DB_URL, {
+        const res = await fetch(targetUrl, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(patchPayload)
+          body: JSON.stringify({ h: hNum, a: aNum })
         });
         if (!res.ok) return false;
         await loadRemoteData();
