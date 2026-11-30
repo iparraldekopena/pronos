@@ -2080,6 +2080,8 @@
       currentMatchId = getDefaultMatchId();
       document.getElementById("code-in").value = "";
       document.getElementById("login-err").textContent = "";
+      const okEl = document.getElementById("pred-ok");
+      if (okEl) okEl.textContent = "";
       document.getElementById("sec-login").classList.remove("hidden");
       document.getElementById("member-logo").classList.add("hidden");
       document.getElementById("aupa-banner").classList.add("hidden");
@@ -2104,6 +2106,8 @@
 
     window.showMatch = async function(matchId) {
       currentMatchId = matchId;
+      const okEl = document.getElementById("pred-ok");
+      if (okEl) okEl.textContent = "";
       await loadRemoteData();
 
       const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
@@ -2207,15 +2211,15 @@
 
     window.savePred = async function() {
       const okEl = document.getElementById("pred-ok");
-      okEl.textContent = "";
+      if (okEl) okEl.textContent = "";
       if (!currentUser || currentUser.isAdmin) {
-        okEl.textContent = "Connecte-toi avec un code joueur pour valider un prono.";
+        if (okEl) okEl.textContent = "Connecte-toi avec un code joueur pour valider un prono.";
         return;
       }
 
       const m = window.MATCHES.find(x => x.id === currentMatchId) || window.MATCHES[0];
       if (isMatchStarted(m)) {
-        okEl.textContent = "Le match a commencé : les pronostics sont fermés.";
+        if (okEl) okEl.textContent = "Le match a commencé : les pronostics sont fermés.";
         await window.showMatch(m.id);
         return;
       }
@@ -2223,15 +2227,17 @@
       const hVal = document.getElementById("pred-h").value;
       const aVal = document.getElementById("pred-a").value;
       if (hVal === "" || aVal === "") {
-        okEl.textContent = "Merci de sélectionner les deux scores.";
+        if (okEl) okEl.textContent = "Merci de sélectionner les deux scores.";
         return;
       }
 
       const saved = await saveSinglePred(currentMatchId, currentUser.code, Number(hVal), Number(aVal));
       await window.showMatch(m.id);
-      okEl.textContent = saved
-        ? "PRONO ENREGISTRÉ"
-        : "Enregistré localement (vérifie les règles Firebase si besoin).";
+      if (okEl) {
+        okEl.textContent = saved
+          ? "PRONO ENREGISTRÉ"
+          : "Enregistré localement (vérifie les règles Firebase si besoin).";
+      }
     };
 
     function renderLeaderboard(matchObj) {
