@@ -1072,9 +1072,9 @@
         <div id="pred-box" class="pred-box hidden">
           <div class="pred-teams-row">
             <span id="lbl-home" class="team-big"></span>
-            <select id="pred-h" class="score-select" aria-label="Buts équipe domicile"></select>
+            <select id="pred-h" class="score-select" aria-label="Buts équipe domicile" onchange="window.clearPredStatus()"></select>
             <span class="score-sep">-</span>
-            <select id="pred-a" class="score-select" aria-label="Buts équipe extérieure"></select>
+            <select id="pred-a" class="score-select" aria-label="Buts équipe extérieure" onchange="window.clearPredStatus()"></select>
             <span id="lbl-away" class="team-big"></span>
           </div>
           <button type="button" class="btn-red" onclick="window.savePred()">Valider Prono</button>
@@ -1137,12 +1137,17 @@
       <div id="blog-list" class="blog-list"></div>
     </section>
 
-    <div class="build-tag">v-fix-put-joueur</div>
+    <div class="build-tag">v-fix-msg-prono</div>
   </div>
 
   <script>
     window.DB_URL = window.DB_URL || "https://iparraldeko-pena-default-rtdb.europe-west1.firebasedatabase.app/pena.json";
     window.LOGO_SRC = window.LOGO_SRC || "logo-pena.jpg";
+
+    window.clearPredStatus = function() {
+      const okEl = document.getElementById("pred-ok");
+      if (okEl) okEl.textContent = "";
+    };
 
     // Règle de points :
     // - Score exact : 6 pts
@@ -1686,6 +1691,7 @@
     }
 
     initScoreSelects();
+    window.clearPredStatus();
 
     function ptsWord(n) {
       return (n === 0 || n === 1) ? "pt" : "pts";
@@ -2014,6 +2020,7 @@
     window.doLogin = async function() {
       const inputEl = document.getElementById("code-in");
       const errEl = document.getElementById("login-err");
+      window.clearPredStatus();
       const raw = (inputEl ? inputEl.value : "").trim().toUpperCase();
       if (errEl) errEl.textContent = "";
 
@@ -2080,8 +2087,7 @@
       currentMatchId = getDefaultMatchId();
       document.getElementById("code-in").value = "";
       document.getElementById("login-err").textContent = "";
-      const okEl = document.getElementById("pred-ok");
-      if (okEl) okEl.textContent = "";
+      window.clearPredStatus();
       document.getElementById("sec-login").classList.remove("hidden");
       document.getElementById("member-logo").classList.add("hidden");
       document.getElementById("aupa-banner").classList.add("hidden");
@@ -2106,8 +2112,7 @@
 
     window.showMatch = async function(matchId) {
       currentMatchId = matchId;
-      const okEl = document.getElementById("pred-ok");
-      if (okEl) okEl.textContent = "";
+      window.clearPredStatus();
       await loadRemoteData();
 
       const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
