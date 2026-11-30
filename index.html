@@ -937,6 +937,14 @@
       font-weight: 500;
       margin-right: 5px;
     }
+
+    .build-tag {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
   </style>
 </head>
 <body>
@@ -1128,6 +1136,8 @@
       <div id="blog-filters" class="blog-filters" aria-label="Filtrer les chroniques du blog"></div>
       <div id="blog-list" class="blog-list"></div>
     </section>
+
+    <div class="build-tag">v-fix-patch-joueur</div>
   </div>
 
   <script>
@@ -1938,7 +1948,7 @@
       if (!window.DB_URL) return;
       try {
         const sep = window.DB_URL.includes("?") ? "&" : "?";
-        const res = await fetch(window.DB_URL + sep + "t=" + Date.now());
+        const res = await fetch(window.DB_URL + sep + "_ts=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
           if (json && typeof json === "object") {
