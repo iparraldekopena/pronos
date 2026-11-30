@@ -2130,8 +2130,6 @@
           : "🙈 Pronostics des autres joueurs masqués avant le début du match";
       }
 
-      document.getElementById("pred-ok").textContent = "";
-
       const titleEl = document.getElementById("match-title");
       const whenEl = document.getElementById("match-when");
       const venueEl = document.getElementById("match-venue");
@@ -2222,7 +2220,7 @@
       const saved = await saveSinglePred(currentMatchId, currentUser.code, Number(hVal), Number(aVal));
       await window.showMatch(m.id);
       okEl.textContent = saved
-        ? "Prono enregistré dans Firebase !"
+        ? "PRONO ENREGISTRE DANS FIREBASE"
         : "Enregistré localement (vérifie les règles Firebase si besoin).";
     };
 
