@@ -1137,7 +1137,7 @@
       <div id="blog-list" class="blog-list"></div>
     </section>
 
-    <div class="build-tag">v-fix-patch-joueur</div>
+    <div class="build-tag">v-fix-put-joueur</div>
   </div>
 
   <script>
@@ -1976,7 +1976,7 @@
 
       try {
         const res = await fetch(targetUrl, {
-          method: "PATCH",
+          method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ h: hNum, a: aNum })
         });
