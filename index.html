@@ -1102,7 +1102,7 @@
               <tr>
                 <th>POS</th>
                 <th>MEMBRE</th>
-                <th id="th-prono" class="right">PRONO N° 14</th>
+                <th id="th-prono" class="right">PRONO N° 15</th>
                 <th class="right">TOTAL</th>
               </tr>
             </thead>
@@ -1137,7 +1137,7 @@
       <div id="blog-list" class="blog-list"></div>
     </section>
 
-    <div class="build-tag">v-m15-score-ready</div>
+    <div class="build-tag">v-numancia-0-2-fix</div>
   </div>
 
   <script>
@@ -1146,7 +1146,9 @@
 
     window.clearPredStatus = function() {
       const okEl = document.getElementById("pred-ok");
-      if (okEl) okEl.textContent = "";
+      if (okEl) {
+        okEl.textContent = "";
+      }
     };
 
     // Règle de points :
@@ -1514,7 +1516,7 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-", prono14: "-" }
     ];
 
-    // Matchs 1 à 14 terminés + Match 15 (Kopa - à passer en finished: true avec fh et fa) + Matchs 16 & 17
+    // Matchs 1 à 15 terminés (dont m15 CD NUMANCIA 0-2 ATHLETIC CLUB) + Matchs 16 & 17 à venir
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1530,7 +1532,7 @@
       { id: "m12", num: 12, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "OSASUNA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 1, fa: 1 },
       { id: "m13", num: 13, comp: "Liga", dayName: "Vendredi", date: "20 Novembre 2026", time: "21:00", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "RCD ESPANYOL", finished: true, started: true, fh: 0, fa: 1 },
       { id: "m14", num: 14, comp: "Liga", dayName: "Samedi", date: "28 Novembre 2026", time: "16:15", stadium: "La Rosaleda - Malaga", home: "MALAGA CF", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-11-28T16:15:00+01:00", fh: 3, fa: 4 },
-      { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-12-01T21:00:00+01:00", fh: null, fa: null },
+      { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-12-01T21:00:00+01:00", fh: 0, fa: 2 },
       { id: "m16", num: 16, comp: "Liga", dayName: "Dimanche", date: "6 Décembre 2026", time: "16:15", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL MADRID", finished: false, started: false, kickoffIso: "2026-12-06T16:15:00+01:00", fh: null, fa: null },
       { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre 2026", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-09T20:00:00+01:00", fh: null, fa: null }
     ];
@@ -1657,7 +1659,7 @@
       const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
       const nextOpen = sorted.find(m => !m.finished);
       if (nextOpen) return nextOpen.id;
-      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m15";
+      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m16";
     }
 
     let currentUser = null;
@@ -1847,7 +1849,7 @@
     };
 
     function getMemberMatchEntry(member, matchObj) {
-      const num = matchObj ? matchObj.num : 14;
+      const num = matchObj ? matchObj.num : 15;
       const matchPreds = (remoteData.preds && remoteData.preds[matchObj.id]) || {};
       const p = matchPreds[member.code];
 
@@ -1894,7 +1896,7 @@
     }
 
     function computeStandingsForMatch(matchObj) {
-      const targetNum = matchObj ? matchObj.num : 14;
+      const targetNum = matchObj ? matchObj.num : 15;
       const scoredUpTo = getScoredUpToNum(matchObj);
 
       const scoredMatches = window.MATCHES
@@ -1996,6 +1998,7 @@
     }
 
     window.setTab = function(tab) {
+      window.clearPredStatus();
       const isPronos = (tab === "pronos");
       const isPalm = (tab === "palm");
       const isBlog = (tab === "blog");
@@ -2077,7 +2080,8 @@
         : `${displayPts} ${ptsWord(displayPts)}`;
 
       populateMatchSelect();
-      window.showMatch(currentMatchId);
+      await window.showMatch(currentMatchId);
+      window.clearPredStatus();
       renderPalm();
       renderBlog();
     };
@@ -2114,6 +2118,7 @@
       currentMatchId = matchId;
       window.clearPredStatus();
       await loadRemoteData();
+      window.clearPredStatus();
 
       const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
       document.getElementById("match-select").value = m.id;
@@ -2213,11 +2218,13 @@
       }
 
       renderLeaderboard(m);
+      window.clearPredStatus();
     };
 
     window.savePred = async function() {
       const okEl = document.getElementById("pred-ok");
-      if (okEl) okEl.textContent = "";
+      window.clearPredStatus();
+
       if (!currentUser || currentUser.isAdmin) {
         if (okEl) okEl.textContent = "Connecte-toi avec un code joueur pour valider un prono.";
         return;
@@ -2251,7 +2258,7 @@
       const banner = document.getElementById("participation-banner");
       tbody.innerHTML = "";
 
-      const matchNum = matchObj ? matchObj.num : 14;
+      const matchNum = matchObj ? matchObj.num : 15;
       const started = isMatchStarted(matchObj);
       const { rows, scoredUpTo } = computeStandingsForMatch(matchObj);
 
