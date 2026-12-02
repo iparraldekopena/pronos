@@ -1137,7 +1137,7 @@
       <div id="blog-list" class="blog-list"></div>
     </section>
 
-    <div class="build-tag">v-fix-msg-prono</div>
+    <div class="build-tag">v-m15-score-ready</div>
   </div>
 
   <script>
@@ -1514,7 +1514,7 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-", prono14: "-" }
     ];
 
-    // Matchs 1 à 14 terminés + Match 15 (Kopa) + Match 16 (Liga - Real Madrid) + Match 17 (Liga - Rayo Vallecano)
+    // Matchs 1 à 14 terminés + Match 15 (Kopa - à passer en finished: true avec fh et fa) + Matchs 16 & 17
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1530,7 +1530,7 @@
       { id: "m12", num: 12, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "OSASUNA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 1, fa: 1 },
       { id: "m13", num: 13, comp: "Liga", dayName: "Vendredi", date: "20 Novembre 2026", time: "21:00", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "RCD ESPANYOL", finished: true, started: true, fh: 0, fa: 1 },
       { id: "m14", num: 14, comp: "Liga", dayName: "Samedi", date: "28 Novembre 2026", time: "16:15", stadium: "La Rosaleda - Malaga", home: "MALAGA CF", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-11-28T16:15:00+01:00", fh: 3, fa: 4 },
-      { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-01T21:00:00+01:00", fh: null, fa: null },
+      { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-12-01T21:00:00+01:00", fh: null, fa: null },
       { id: "m16", num: 16, comp: "Liga", dayName: "Dimanche", date: "6 Décembre 2026", time: "16:15", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL MADRID", finished: false, started: false, kickoffIso: "2026-12-06T16:15:00+01:00", fh: null, fa: null },
       { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre 2026", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-09T20:00:00+01:00", fh: null, fa: null }
     ];
@@ -2157,7 +2157,8 @@
       const predBox = document.getElementById("pred-box");
 
       if (m.finished) {
-        titleEl.textContent = `${m.home} ${m.fh}-${m.fa} ${m.away}`;
+        const scoreLabel = (m.fh !== null && m.fa !== null) ? `${m.fh}-${m.fa}` : "vs";
+        titleEl.textContent = `${m.home} ${scoreLabel} ${m.away}`;
         whenEl.classList.add("hidden");
         venueEl.classList.add("hidden");
         const infoParts = [`Pronostic n° ${m.num}`, m.comp, datePart, m.time, m.stadium].filter(Boolean);
