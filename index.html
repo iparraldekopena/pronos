@@ -158,6 +158,7 @@
 
     input[type="text"],
     input[type="number"],
+    textarea,
     select {
       background: var(--surface-2);
       color: var(--text);
@@ -165,6 +166,7 @@
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 1rem;
+      font-family: inherit;
     }
 
     .err {
@@ -202,7 +204,7 @@
       color: var(--gold);
     }
 
-    /* Panneau Admin ajout de match */
+    /* Panneau Admin */
     .admin-card {
       background: #121722;
       border: 1.5px solid rgba(245, 158, 11, 0.45);
@@ -229,11 +231,36 @@
       letter-spacing: 0.03em;
     }
 
+    .admin-subtitle {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
     .admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
+    }
+
+    .score-admin-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .score-mini-input {
+      width: 90px !important;
+      text-align: center;
+      font-weight: 800;
     }
 
     .field-group {
@@ -280,7 +307,7 @@
 
     .admin-export-box textarea {
       width: 100%;
-      min-height: 140px;
+      min-height: 150px;
       background: transparent;
       color: #e2e8f0;
       border: none;
@@ -938,6 +965,67 @@
       margin-right: 5px;
     }
 
+    .blog-comments-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #222a38;
+    }
+
+    .blog-comments-title {
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+
+    .blog-comment-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid #1e2634;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .blog-comment-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    .blog-comment-author {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .blog-comment-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .blog-comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blog-comment-input {
+      flex: 1 1 200px;
+      font-size: 0.85rem !important;
+      padding: 8px 10px !important;
+    }
+
+    .blog-comment-btn {
+      padding: 8px 12px !important;
+      font-size: 0.82rem !important;
+    }
+
     .build-tag {
       margin-top: 28px;
       text-align: center;
@@ -992,10 +1080,29 @@
 
     <section id="admin-match-panel" class="admin-card hidden">
       <div class="admin-header">
-        <h2 class="admin-title">Administration — Ajouter un match / pronostic</h2>
+        <h2 class="admin-title">Administration — Matchs & Scores</h2>
         <button type="button" class="btn-subtle" onclick="window.toggleAdminExport()">Code `window.MATCHES` à copier</button>
       </div>
 
+      <h3 class="admin-subtitle" style="margin-top:0; padding-top:0; border-top:none;">1. Enregistrer le score final d'un match</h3>
+      <div class="score-admin-row">
+        <div class="field-group" style="min-width: 240px;">
+          <label for="adm-score-match">Match concerné</label>
+          <select id="adm-score-match" onchange="window.syncAdminScoreInputs()"></select>
+        </div>
+        <div class="field-group">
+          <label for="adm-score-h">Score Domicile</label>
+          <input id="adm-score-h" class="score-mini-input" type="number" min="0" max="20" step="1" />
+        </div>
+        <div class="field-group">
+          <label for="adm-score-a">Score Extérieur</label>
+          <input id="adm-score-a" class="score-mini-input" type="number" min="0" max="20" step="1" />
+        </div>
+        <button type="button" class="btn-red" onclick="window.saveAdminMatchScore()">Enregistrer le score final</button>
+        <button type="button" class="btn-subtle" onclick="window.reopenAdminMatch()">Rouvrir le match (en cours)</button>
+      </div>
+
+      <h3 class="admin-subtitle">2. Ajouter un nouveau pronostic</h3>
       <div class="admin-grid">
         <div class="field-group">
           <label for="adm-num">N° du pronostic</label>
@@ -1041,14 +1148,14 @@
 
       <div class="admin-actions">
         <button type="button" class="btn-red" onclick="window.addAdminMatch()">Ajouter ce pronostic</button>
-        <span class="muted">Le match s'ajoute immédiatement à la liste et ouvre les pronostics des joueurs.</span>
+        <span class="muted">Pense à copier le bloc `window.MATCHES` dans `index.html` pour garder les modifications après rechargement.</span>
       </div>
 
       <div id="admin-msg" class="admin-msg"></div>
 
       <div id="admin-export-wrap" class="admin-export-box hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-          <span class="muted">Copie ce bloc dans ton fichier <code>index.html</code> pour conserver l'ajout après rechargement :</span>
+          <span class="muted">Remplace <code>window.MATCHES</code> dans ton <code>index.html</code> par ce bloc :</span>
           <button type="button" class="btn-subtle" onclick="window.copyAdminMatchesCode()">Copier le code</button>
         </div>
         <textarea id="admin-export-area" readonly></textarea>
@@ -1102,7 +1209,7 @@
               <tr>
                 <th>POS</th>
                 <th>MEMBRE</th>
-                <th id="th-prono" class="right">PRONO N° 15</th>
+                <th id="th-prono" class="right">PRONO N° 16</th>
                 <th class="right">TOTAL</th>
               </tr>
             </thead>
@@ -1120,9 +1227,9 @@
     <section id="view-blog" class="hidden">
       <div class="blog-hero">
         <div>
-          <span class="blog-hero-kicker">Pronostic n° 14 • Málaga CF 3 - 4 Athletic Club</span>
+          <span class="blog-hero-kicker">Pronostic n° 15 • CD Numancia 0 - 2 Athletic Club</span>
           <h2 class="blog-hero-title">Le Blog de la Peña</h2>
-          <p class="blog-hero-sub">Toute l'actualité du dernier pronostic : résumé du match, flops, taquineries et regard du supporter.</p>
+          <p class="blog-hero-sub">Qualification maîtrisée à Los Pajaritos grâce à Nico Serrano et Mikel Jauregizar, réactions de la Peña et retour sur les derniers pronostics.</p>
         </div>
         <div class="blog-palette-dots" aria-hidden="true">
           <span class="blog-dot" style="background:#e11d48;" title="Rouge"></span>
@@ -1137,7 +1244,7 @@
       <div id="blog-list" class="blog-list"></div>
     </section>
 
-    <div class="build-tag">v-numancia-0-2-fix</div>
+    <div class="build-tag">v-blog-soria-n15-2026-12</div>
   </div>
 
   <script>
@@ -1207,7 +1314,7 @@
       if (!comp) return false;
       const normalized = String(comp)
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .trim();
       return (
@@ -1238,7 +1345,6 @@
 
     // Historique des pronostics des matchs 1 à 12
     window.HISTORY_PREDS = {
-      // Match 1 : ATHLETIC CLUB 1-3 SEVILLA FC
       "1-JORGE-13": { prono: "2 - 0" },
       "1-JONATHAN-05": { prono: "2 - 0" },
       "1-PIERRE-10": { prono: "0 - 1" },
@@ -1254,7 +1360,6 @@
       "1-GORKA-12": { prono: "2 - 0" },
       "1-ANDONI-02": { prono: "2 - 1" },
 
-      // Match 2 : BARCELONA 2-0 ATHLETIC CLUB
       "2-JORGE-13": { prono: "1 - 0" },
       "2-JEANYVES-18": { prono: "1 - 2" },
       "2-JONATHAN-05": { prono: "2 - 0" },
@@ -1272,7 +1377,6 @@
       "2-GORKA-12": { prono: "2 - 1" },
       "2-ANDONI-02": { prono: "2 - 1" },
 
-      // Match 3 : CELTA VIGO 0-2 ATHLETIC CLUB
       "3-JORGE-13": { prono: "1 - 0" },
       "3-JEANYVES-18": { prono: "3 - 1" },
       "3-JONATHAN-05": { prono: "1 - 1" },
@@ -1290,7 +1394,6 @@
       "3-GORKA-12": { prono: "0 - 1" },
       "3-ANDONI-02": { prono: "1 - 2" },
 
-      // Match 4 : ATHLETIC CLUB 3-0 ATLETICO MADRID
       "4-JORGE-13": { prono: "2 - 1" },
       "4-JEANYVES-18": { prono: "2 - 0" },
       "4-JONATHAN-05": { prono: "1 - 1" },
@@ -1309,7 +1412,6 @@
       "4-GORKA-12": { prono: "2 - 2" },
       "4-ANDONI-02": { prono: "1 - 0" },
 
-      // Match 5 : ATHLETIC CLUB 1-1 ELCHE
       "5-JORGE-13": { prono: "2 - 0" },
       "5-JEANYVES-18": { prono: "4 - 1" },
       "5-JONATHAN-05": { prono: "3 - 0" },
@@ -1334,7 +1436,6 @@
       "5-GORKA-12": { prono: "3 - 1" },
       "5-ANDONI-02": { prono: "2 - 0" },
 
-      // Match 6 : ATHLETIC CLUB 0-0 ALAVES
       "6-JORGE-13": { prono: "2 - 0" },
       "6-JONATHAN-05": { prono: "1 - 0" },
       "6-FREDERIC-17": { prono: "1 - 1" },
@@ -1356,7 +1457,6 @@
       "6-GORKA-12": { prono: "1 - 0" },
       "6-ANDONI-02": { prono: "1 - 0" },
 
-      // Match 7 : VALENCIA 0-0 ATHLETIC CLUB
       "7-JORGE-13": { prono: "0 - 1" },
       "7-JEANYVES-18": { prono: "1 - 2" },
       "7-JONATHAN-05": { prono: "0 - 1" },
@@ -1377,7 +1477,6 @@
       "7-GORKA-12": { prono: "1 - 2" },
       "7-ANDONI-02": { prono: "1 - 1" },
 
-      // Match 8 : LEVANTE 3-1 ATHLETIC CLUB
       "8-JEANYVES-18": { prono: "1 - 2" },
       "8-JONATHAN-05": { prono: "0 - 2" },
       "8-FREDERIC-17": { prono: "3 - 3" },
@@ -1397,7 +1496,6 @@
       "8-GORKA-12": { prono: "1 - 1" },
       "8-ANDONI-02": { prono: "0 - 1" },
 
-      // Match 9 : ATHLETIC CLUB 4-0 GETAFE
       "9-JORGE-13": { prono: "0 - 0" },
       "9-JEANYVES-18": { prono: "2 - 0" },
       "9-JONATHAN-05": { prono: "1 - 0" },
@@ -1419,7 +1517,6 @@
       "9-GORKA-12": { prono: "3 - 1" },
       "9-ANDONI-02": { prono: "1 - 0" },
 
-      // Match 10 : PRAT 1-6 ATHLETIC CLUB
       "10-JORGE-13": { prono: "0 - 1" },
       "10-JEANYVES-18": { prono: "0 - 4" },
       "10-JONATHAN-05": { prono: "0 - 3" },
@@ -1440,7 +1537,6 @@
       "10-GORKA-12": { prono: "0 - 3" },
       "10-ANDONI-02": { prono: "0 - 2" },
 
-      // Match 11 : ATHLETIC CLUB 2-1 REAL SOCIEDAD
       "11-JORGE-13": { prono: "3 - 2" },
       "11-JONATHAN-05": { prono: "2 - 1" },
       "11-FREDERIC-17": { prono: "3 - 1" },
@@ -1460,7 +1556,6 @@
       "11-GORKA-12": { prono: "1 - 0" },
       "11-ANDONI-02": { prono: "2 - 1" },
 
-      // Match 12 : OSASUNA 1-1 ATHLETIC CLUB
       "12-JORGE-13": { prono: "1 - 3" },
       "12-JEANYVES-18": { prono: "1 - 2" },
       "12-JONATHAN-05": { prono: "0 - 2" },
@@ -1485,7 +1580,7 @@
       "12-ANDONI-02": { prono: "1 - 1" }
     };
 
-    // 27 joueurs (avec pronostics du Match 14 - MALAGA CF 3-4 ATHLETIC CLUB)
+    // 27 joueurs
     window.MEMBERS = [
       { code: "LOREA-01", name: "LABORDE Lorea", cups: 2, isTenant: false, prono13: "2 - 0", prono14: "0 - 2" },
       { code: "ANDONI-02", name: "URREIZTIETA Andoni", cups: 0, isTenant: false, prono13: "2 - 1", prono14: "1 - 2" },
@@ -1516,7 +1611,7 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-", prono14: "-" }
     ];
 
-    // Matchs 1 à 15 terminés (dont m15 CD NUMANCIA 0-2 ATHLETIC CLUB) + Matchs 16 & 17 à venir
+    // Matchs 1 à 15 terminés (dont m15 CD NUMANCIA 0-2 ATHLETIC CLUB à Soria) + Matchs 16 & 17 ouverts
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1621,37 +1716,85 @@
       }
     ];
 
-    // Uniquement l'actualité du dernier pronostic (Pronostic n° 14 - Málaga CF 3-4 Athletic Club)
+    // Chroniques du blog + commentaires de la Peña
     window.BLOG_POSTS = [
+      {
+        id: "post-15-resume",
+        numLabel: "#15.1",
+        tone: "crimson",
+        tag: "Pronostic n° 15 • Kopa",
+        date: "Mardi 1er Décembre 2026 • Los Pajaritos (Soria)",
+        title: "Soria domptée sans trembler : Numancia 0 - 2 Athletic Club",
+        body: "Les Rojiblancos ont fait le travail à Los Pajaritos pour valider leur ticket au tour suivant de Kopa. Après un premier acte accroché débloqué juste avant la pause par Nico Serrano (41e), Mikel Jauregizar a scellé la qualification en fin de rencontre (81e) sur un succès net et sérieux.",
+        highlight: "Victoire 0-2 en Kopa sur la pelouse de Numancia : Nico Serrano et Mikel Jauregizar ont fait la différence.",
+        comments: [
+          {
+            author: "Lorea",
+            when: "1er Déc. • 23:05",
+            text: "Soirée propre à Los Pajaritos : le but de Nico juste avant la pause libère tout le monde, et Jauregizar met le couvercle sans prolongations."
+          },
+          {
+            author: "Julen",
+            when: "1er Déc. • 23:18",
+            text: "Zéro frayeur en déplacement en Kopa, c'est exactement ce qu'il fallait avant de recevoir le Real Madrid dimanche."
+          }
+        ]
+      },
+      {
+        id: "post-15-supporter",
+        numLabel: "#15.2",
+        tone: "emerald",
+        tag: "L'Œil du supporter parfait",
+        date: "Pronostic n° 15 • Direction San Mamés",
+        title: "Mission Kopa accomplie, place au choc contre le Real Madrid",
+        body: "Pas de piège castillan et une soirée propre pour garder du jus : la Peña valide le billet en Coupe et regarde déjà vers dimanche à San Mamés (Pronostic n° 16). Quand l'Athletic gère sans frayeur à l'extérieur, tout le monde retrouve le sourire avant un gros rendez-vous à la maison.",
+        highlight: "Qualifiés en Kopa, on tourne la page Soria et cap sur la réception du Real Madrid.",
+        comments: [
+          {
+            author: "Andoni",
+            when: "2 Déc. • 08:40",
+            text: "Gestion sérieuse de bout en bout, on garde des jambes pour San Mamés. Aupa Athletic !"
+          },
+          {
+            author: "Gorka",
+            when: "2 Déc. • 09:15",
+            text: "Un 0-2 maîtrisé à Soria et maintenant place au gros morceau à la cathédrale."
+          }
+        ]
+      },
       {
         id: "post-14-resume",
         numLabel: "#14.1",
-        tone: "crimson",
-        tag: "Résumé & Flop du match",
-        date: "Pronostic n° 14 • La Rosaleda (28 Nov 2026)",
+        tone: "sky",
+        tag: "Archives Pronostic n° 14",
+        date: "Samedi 28 Novembre 2026 • La Rosaleda (Málaga)",
         title: "Sept buts à Málaga et des nerfs à vif jusqu'au bout (3 - 4)",
-        body: "L'Athletic Club a frappé quatre fois en première période par Oihan Sancet, Alejandro Berenguer, Nico Williams et Hugo Rincón (1-4 à la pause), avant de serrer les dents face au retour de Málaga poussé par Jens Cajuste et un doublé d'Adrián Niño en seconde mi-temps. Personne n'a déniché le score exact 3-4, mais quinze pronostiqueurs repartent avec +3 pts sur la victoire basque.",
-        highlight: "Quinze +3 pts sur ce Pronostic n° 14, mais un final andalou qui a fait douter tout le monde."
+        body: "L'Athletic Club a frappé quatre fois en première période par Oihan Sancet, Alejandro Berenguer, Nico Williams et Hugo Rincón (1-4 à la pause), avant de serrer les dents face au retour de Málaga poussé par Jens Cajuste et un doublé d'Adrián Niño en seconde mi-temps. Quinze pronostiqueurs sont repartis avec +3 pts sur ce succès basque.",
+        highlight: "Quinze +3 pts sur ce Pronostic n° 14, mais un final andalou qui a fait douter tout le monde.",
+        comments: [
+          {
+            author: "Christophe MARITORENA",
+            when: "28 Nov. • 19:10",
+            text: "1-4 à la mi-temps et on a fini par se faire peur sur la fin... mais les 3 points sont bien là !"
+          }
+        ]
       },
       {
         id: "post-14-fun",
         numLabel: "#14.2",
         tone: "amber",
-        tag: "Coins & Taquineries",
+        tag: "Archives Pronostic n° 14",
         date: "Pronostic n° 14 • La Rosaleda",
         title: "Audace extérieure et amateurs de match nul",
-        body: "Côté paris offensifs à l'extérieur, Luken Crouzat a tenté un 2-3 très ouvert, tandis qu'Alain Laborde et Christophe MARITORENA ont osé le 1-3 (+3 pts chacun). À l'opposé, Jorge Arias Ruiz (0-0), Bertrand Diaz-Debat (1-1), Xabier Parrilla Etchart (2-2), Yannick Queyrou (1-1) et Pierrick Roche (1-1) avaient misé sur le partage des points (+1 pt).",
-        highlight: "Le 2-3 de Luken Crouzat était le plus proche du festival de buts (3-4) à La Rosaleda."
-      },
-      {
-        id: "post-14-supporter",
-        numLabel: "#14.3",
-        tone: "emerald",
-        tag: "L'Œil du supporter parfait",
-        date: "Pronostic n° 14 • Banc de touche",
-        title: "Le supporter parfait a toujours la bonne lecture",
-        body: "À 1-4 à la mi-temps, le supporter parfait savourait déjà un après-midi tranquille ; à 3-4 en fin de match, il expliquait que c'était prévu pour garder le suspense et tester le cardio de la Peña. Qu'importe le scénario, la victoire est dans la poche et le cap est désormais mis sur le prochain pronostic.",
-        highlight: "L'essentiel reste la victoire rouge et blanche et les points glanés sur la route."
+        body: "Côté paris offensifs à l'extérieur, Luken Crouzat a tenté un 2-3 très ouvert, tandis qu'Alain Laborde et Christophe MARITORENA ont osé le 1-3 (+3 pts chacun). À l'opposé, plusieurs membres avaient misé sur le partage des points (+1 pt).",
+        highlight: "Le 2-3 de Luken Crouzat était le plus proche du festival de buts (3-4) à La Rosaleda.",
+        comments: [
+          {
+            author: "Alain",
+            when: "29 Nov. • 10:22",
+            text: "J'avais misé 1-3 en pensant la soirée tranquille... on a eu droit à 7 buts au total !"
+          }
+        ]
       }
     ];
 
@@ -1665,7 +1808,7 @@
     let currentUser = null;
     let currentMatchId = getDefaultMatchId();
     let currentBlogFilter = "ALL";
-    let remoteData = { preds: {} };
+    let remoteData = { preds: {}, comments: {} };
 
     const logoEl = document.getElementById("pena-logo");
     if (logoEl && window.LOGO_SRC) {
@@ -1705,6 +1848,14 @@
       return parts[parts.length - 1];
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function formatMatchOptionLabel(m) {
       const compPrefix = m.comp ? `[${m.comp}] ` : "";
       if (m.finished && m.fh !== null && m.fa !== null) {
@@ -1725,6 +1876,95 @@
       return maxNum + 1;
     }
 
+    function populateAdminScoreSelect(preferredId) {
+      const sel = document.getElementById("adm-score-match");
+      if (!sel) return;
+      sel.innerHTML = "";
+      const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
+      sorted.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = formatMatchOptionLabel(m);
+        sel.appendChild(opt);
+      });
+      if (preferredId && sorted.some(m => m.id === preferredId)) {
+        sel.value = preferredId;
+      } else {
+        const latestFinished = [...sorted].reverse().find(m => m.finished);
+        sel.value = latestFinished ? latestFinished.id : (sorted[0] ? sorted[0].id : "");
+      }
+      window.syncAdminScoreInputs();
+    }
+
+    window.syncAdminScoreInputs = function() {
+      const sel = document.getElementById("adm-score-match");
+      const hInp = document.getElementById("adm-score-h");
+      const aInp = document.getElementById("adm-score-a");
+      if (!sel || !hInp || !aInp) return;
+      const m = window.MATCHES.find(x => x.id === sel.value);
+      if (!m) return;
+      hInp.value = (m.fh !== null && m.fh !== undefined) ? String(m.fh) : "";
+      aInp.value = (m.fa !== null && m.fa !== undefined) ? String(m.fa) : "";
+    };
+
+    window.saveAdminMatchScore = async function() {
+      const msgEl = document.getElementById("admin-msg");
+      if (msgEl) msgEl.textContent = "";
+      if (!currentUser || !currentUser.isAdmin) {
+        if (msgEl) msgEl.textContent = "Action réservée à ADMIN-PENA.";
+        return;
+      }
+      const sel = document.getElementById("adm-score-match");
+      const hRaw = document.getElementById("adm-score-h").value;
+      const aRaw = document.getElementById("adm-score-a").value;
+      const m = window.MATCHES.find(x => x.id === sel.value);
+      if (!m) return;
+
+      const fh = Number(hRaw);
+      const fa = Number(aRaw);
+      if (hRaw === "" || aRaw === "" || Number.isNaN(fh) || Number.isNaN(fa) || fh < 0 || fa < 0) {
+        if (msgEl) msgEl.textContent = "Merci de saisir un score domicile et extérieur valide (0 ou plus).";
+        return;
+      }
+
+      m.fh = fh;
+      m.fa = fa;
+      m.finished = true;
+      m.started = true;
+
+      populateMatchSelect();
+      populateAdminScoreSelect(m.id);
+      refreshAdminExportArea();
+      await window.showMatch(m.id);
+
+      if (msgEl) {
+        msgEl.textContent = `Score final enregistré pour le Pronostic n° ${m.num} : ${m.home} ${fh}-${fa} ${m.away}. Classement mis à jour.`;
+      }
+    };
+
+    window.reopenAdminMatch = async function() {
+      const msgEl = document.getElementById("admin-msg");
+      if (msgEl) msgEl.textContent = "";
+      if (!currentUser || !currentUser.isAdmin) return;
+      const sel = document.getElementById("adm-score-match");
+      const m = window.MATCHES.find(x => x.id === sel.value);
+      if (!m) return;
+
+      m.finished = false;
+      m.started = false;
+      m.fh = null;
+      m.fa = null;
+
+      populateMatchSelect();
+      populateAdminScoreSelect(m.id);
+      refreshAdminExportArea();
+      await window.showMatch(m.id);
+
+      if (msgEl) {
+        msgEl.textContent = `Pronostic n° ${m.num} repassé en match ouvert.`;
+      }
+    };
+
     function prepareAdminFormDefaults() {
       const numEl = document.getElementById("adm-num");
       const homeEl = document.getElementById("adm-home");
@@ -1741,6 +1981,7 @@
       if (timeEl) timeEl.value = "";
       if (stadiumEl && !stadiumEl.value) stadiumEl.value = "San Mamés - Bilbao";
       if (compEl && !compEl.value) compEl.value = "Liga";
+      populateAdminScoreSelect(currentMatchId);
     }
 
     function refreshAdminExportArea() {
@@ -1835,7 +2076,8 @@
 
       currentMatchId = newId;
       populateMatchSelect();
-      window.showMatch(newId);
+      populateAdminScoreSelect(newId);
+      await window.showMatch(newId);
       refreshAdminExportArea();
 
       document.getElementById("adm-num").value = String(getNextMatchNumber());
@@ -1952,6 +2194,12 @@
       return `${cleanBase}/preds/${encodeURIComponent(matchId)}/${encodeURIComponent(memberCode)}.json`;
     }
 
+    function getPostCommentsUrl(postId) {
+      if (!window.DB_URL) return "";
+      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+      return `${cleanBase}/comments/${encodeURIComponent(postId)}.json`;
+    }
+
     async function loadRemoteData() {
       if (!window.DB_URL) return;
       try {
@@ -1960,9 +2208,12 @@
         if (res.ok) {
           const json = await res.json();
           if (json && typeof json === "object") {
-            remoteData = { preds: json.preds || {} };
+            remoteData = {
+              preds: json.preds || {},
+              comments: json.comments || {}
+            };
           } else {
-            remoteData = { preds: {} };
+            remoteData = { preds: {}, comments: {} };
           }
         }
       } catch (e) {
@@ -1996,6 +2247,47 @@
         return false;
       }
     }
+
+    window.addBlogComment = async function(postId) {
+      const inputEl = document.getElementById(`comment-input-${postId}`);
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const author = currentUser
+        ? (currentUser.isAdmin ? "ADMIN-PENA" : getFirstName(currentUser.name))
+        : "Supporter";
+      const now = new Date();
+      const when = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) +
+        " • " +
+        now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+      const newComment = { author, when, text };
+
+      if (!remoteData.comments || typeof remoteData.comments !== "object") {
+        remoteData.comments = {};
+      }
+      if (!Array.isArray(remoteData.comments[postId])) {
+        remoteData.comments[postId] = [];
+      }
+      remoteData.comments[postId].push(newComment);
+
+      inputEl.value = "";
+      renderBlog();
+
+      const commentsUrl = getPostCommentsUrl(postId);
+      if (commentsUrl) {
+        try {
+          await fetch(commentsUrl, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(remoteData.comments[postId])
+          });
+        } catch (e) {
+          console.warn("Erreur sauvegarde commentaire :", e);
+        }
+      }
+    };
 
     window.setTab = function(tab) {
       window.clearPredStatus();
@@ -2376,8 +2668,8 @@
 
       filtersEl.innerHTML = uniqueTags.map(tag => {
         const isSelected = currentBlogFilter === tag;
-        const label = tag === "ALL" ? "Tout le dernier pronostic" : tag;
-        const safeArg = String(tag).replace(/'/g, "\\'");
+        const label = tag === "ALL" ? "Toutes les chroniques" : tag;
+        const safeArg = String(tag).replace(/'/g, "\'");
         return `
           <button
             type="button"
@@ -2386,6 +2678,14 @@
           >${label}</button>
         `;
       }).join("");
+    }
+
+    function getCommentsForPost(post) {
+      const baseComments = Array.isArray(post.comments) ? post.comments : [];
+      const extraComments = (remoteData.comments && Array.isArray(remoteData.comments[post.id]))
+        ? remoteData.comments[post.id]
+        : [];
+      return [...baseComments, ...extraComments];
     }
 
     function renderBlog() {
@@ -2403,18 +2703,51 @@
         article.setAttribute("data-tone", post.tone || "crimson");
 
         const highlightHtml = post.highlight
-          ? `<div class="blog-highlight"><span class="blog-highlight-label">En bref :</span>${post.highlight}</div>`
+          ? `<div class="blog-highlight"><span class="blog-highlight-label">En bref :</span>${escapeHtml(post.highlight)}</div>`
           : "";
+
+        const comments = getCommentsForPost(post);
+        const commentsItemsHtml = comments.map(c => `
+          <div class="blog-comment-item">
+            <div class="blog-comment-meta">
+              <span class="blog-comment-author">${escapeHtml(c.author)}</span>
+              <span>${escapeHtml(c.when || "")}</span>
+            </div>
+            <p class="blog-comment-text">${escapeHtml(c.text)}</p>
+          </div>
+        `).join("");
+
+        const commentsSectionHtml = `
+          <div class="blog-comments-section">
+            <div class="blog-comments-title">Commentaires de la Peña (${comments.length})</div>
+            ${commentsItemsHtml}
+            <div class="blog-comment-form">
+              <input
+                id="comment-input-${escapeHtml(post.id)}"
+                type="text"
+                class="blog-comment-input"
+                placeholder="Ajouter un commentaire sur ce match..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault();window.addBlogComment('${escapeHtml(post.id)}');}"
+              />
+              <button
+                type="button"
+                class="btn-subtle blog-comment-btn"
+                onclick="window.addBlogComment('${escapeHtml(post.id)}')"
+              >Publier</button>
+            </div>
+          </div>
+        `;
 
         article.innerHTML = `
           <div class="blog-meta-top">
-            <span class="blog-tag">${post.tag}</span>
-            <span class="blog-num">${post.numLabel || ""}</span>
+            <span class="blog-tag">${escapeHtml(post.tag)}</span>
+            <span class="blog-num">${escapeHtml(post.numLabel || "")}</span>
           </div>
-          <div class="blog-date">${post.date}</div>
-          <h3 class="blog-title">${post.title}</h3>
-          <p class="blog-body">${post.body}</p>
+          <div class="blog-date">${escapeHtml(post.date)}</div>
+          <h3 class="blog-title">${escapeHtml(post.title)}</h3>
+          <p class="blog-body">${escapeHtml(post.body)}</p>
           ${highlightHtml}
+          ${commentsSectionHtml}
         `;
         list.appendChild(article);
       });
