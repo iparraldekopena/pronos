@@ -748,284 +748,6 @@
       font-weight: 400;
     }
 
-    /* Blog de la Peña */
-    .blog-hero {
-      background: linear-gradient(125deg, #0f172a 0%, #261016 55%, #0c1917 100%);
-      border: 1px solid #283349;
-      border-top: 3px solid #38bdf8;
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .blog-hero-kicker {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .blog-hero-title {
-      margin: 0 0 5px;
-      font-size: clamp(1.32rem, 2.6vw, 1.72rem);
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .blog-hero-sub {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.93rem;
-      font-weight: 400;
-      max-width: 680px;
-    }
-
-    .blog-palette-dots {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .blog-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .blog-filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .blog-filter-btn {
-      background: #11151d;
-      color: #cbd5e1;
-      border: 1px solid #262f40;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
-      font-weight: 400;
-    }
-
-    .blog-filter-btn:hover {
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-
-    .blog-filter-btn.is-selected {
-      background: #ffffff;
-      color: #0c0e12;
-      border-color: #ffffff;
-      font-weight: 500;
-    }
-
-    .blog-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
-    }
-
-    .blog-post {
-      display: flex;
-      flex-direction: column;
-      background: #10141c;
-      border: 1px solid #222a38;
-      border-top: 3px solid #e11d48;
-      border-radius: 15px;
-      padding: 18px 20px;
-      transition: border-color 0.15s ease;
-    }
-
-    .blog-post[data-tone="amber"] {
-      border-top-color: #f59e0b;
-    }
-
-    .blog-post[data-tone="emerald"] {
-      border-top-color: #10b981;
-    }
-
-    .blog-post[data-tone="sky"] {
-      border-top-color: #38bdf8;
-    }
-
-    .blog-post:hover {
-      border-color: #3b465c;
-    }
-
-    .blog-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .blog-tag {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      color: #fda4af;
-      font-size: 0.75rem;
-      font-weight: 400;
-    }
-
-    .blog-post[data-tone="amber"] .blog-tag {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.36);
-      color: #fde68a;
-    }
-
-    .blog-post[data-tone="emerald"] .blog-tag {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.36);
-      color: #6ee7b7;
-    }
-
-    .blog-post[data-tone="sky"] .blog-tag {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.36);
-      color: #7dd3fc;
-    }
-
-    .blog-num {
-      color: #94a3b8;
-      font-size: 0.78rem;
-      font-weight: 400;
-    }
-
-    .blog-date {
-      color: #94a3b8;
-      font-size: 0.8rem;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .blog-title {
-      margin: 0 0 10px;
-      font-size: 1.14rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.35;
-    }
-
-    .blog-body {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.93rem;
-      font-weight: 400;
-      line-height: 1.6;
-      flex: 1;
-    }
-
-    .blog-highlight {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid #232b3a;
-      border-left: 3px solid #e11d48;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-      font-weight: 400;
-    }
-
-    .blog-post[data-tone="amber"] .blog-highlight {
-      border-left-color: #f59e0b;
-    }
-
-    .blog-post[data-tone="emerald"] .blog-highlight {
-      border-left-color: #10b981;
-    }
-
-    .blog-post[data-tone="sky"] .blog-highlight {
-      border-left-color: #38bdf8;
-    }
-
-    .blog-highlight-label {
-      color: #ffffff;
-      font-weight: 500;
-      margin-right: 5px;
-    }
-
-    .blog-comments-section {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #222a38;
-    }
-
-    .blog-comments-title {
-      margin: 0 0 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      letter-spacing: 0.02em;
-    }
-
-    .blog-comment-item {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid #1e2634;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
-
-    .blog-comment-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      margin-bottom: 3px;
-    }
-
-    .blog-comment-author {
-      color: #f8fafc;
-      font-weight: 600;
-    }
-
-    .blog-comment-text {
-      margin: 0;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .blog-comment-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .blog-comment-input {
-      flex: 1 1 200px;
-      font-size: 0.85rem !important;
-      padding: 8px 10px !important;
-    }
-
-    .blog-comment-btn {
-      padding: 8px 12px !important;
-      font-size: 0.82rem !important;
-    }
-
     .build-tag {
       margin-top: 28px;
       text-align: center;
@@ -1053,7 +775,6 @@
       <div id="nav" class="nav hidden">
         <button id="tab-pronos" type="button" class="active" onclick="window.setTab('pronos')">Pronostics & Classement</button>
         <button id="tab-palm" type="button" onclick="window.setTab('palm')">Palmarès</button>
-        <button id="tab-blog" type="button" onclick="window.setTab('blog')">Blog de la Peña</button>
         <button type="button" onclick="window.doLogout()">Déconnexion</button>
       </div>
     </div>
@@ -1224,26 +945,7 @@
       <div id="palm-grid" class="palm-grid"></div>
     </section>
 
-    <section id="view-blog" class="hidden">
-      <div class="blog-hero">
-        <div>
-          <span class="blog-hero-kicker">Carnet de route & vie de la Peña</span>
-          <h2 class="blog-hero-title">Blog de l'Iparraldeko Peña</h2>
-          <p class="blog-hero-sub">Déplacements, soirées à la Peña, analyses des pronostics et souvenirs partagés autour de l'Athletic Club.</p>
-        </div>
-        <div class="blog-palette-dots" aria-hidden="true">
-          <span class="blog-dot" style="background:#e11d48;"></span>
-          <span class="blog-dot" style="background:#f59e0b;"></span>
-          <span class="blog-dot" style="background:#10b981;"></span>
-          <span class="blog-dot" style="background:#38bdf8;"></span>
-        </div>
-      </div>
-
-      <div id="blog-filters" class="blog-filters"></div>
-      <div id="blog-list" class="blog-list"></div>
-    </section>
-
-    <div class="build-tag">v-blog-soria-n15-2026-12</div>
+    <div class="build-tag">v-pronos-palm-2026-12</div>
   </div>
 
   <script>
@@ -1715,83 +1417,6 @@
       }
     ];
 
-    // Chroniques du blog + commentaires de la Peña
-    window.BLOG_POSTS = [
-      {
-        id: "post-15",
-        num: "N° 15",
-        tag: "Déplacement & Kopa",
-        tone: "amber",
-        date: "Mardi 01 Décembre 2026 • Soria (Los Pajaritos)",
-        title: "À Soria, le froid de la Meseta n'a pas gelé l'Athletic ni la Peña",
-        body: "Cap sur Los Pajaritos pour ce tour de Kopa sous une fraîcheur hivernale bien marquée. L'Athletic a gardé la maîtrise et a plié l'affaire 0-2 sur la pelouse sorianaise, offrant une soirée solide à tous ceux qui suivaient le match à distance ou en déplacement.",
-        highlight: "Score final : CD Numancia 0 - 2 Athletic Club — Qualification maîtrisée en Kopa.",
-        comments: [
-          {
-            author: "Lorea",
-            when: "01 déc. • 23:10",
-            text: "Deux buts propres à Soria, le contrat est rempli sans frayeur inutile !"
-          },
-          {
-            author: "Julen",
-            when: "02 déc. • 08:45",
-            text: "Bonne opération en Kopa avant d'attaquer la grosse affiche contre Madrid."
-          }
-        ]
-      },
-      {
-        id: "post-14",
-        num: "N° 14",
-        tag: "Liga & Suspense",
-        tone: "emerald",
-        date: "Samedi 28 Novembre 2026 • Malaga (La Rosaleda)",
-        title: "À La Rosaleda, un 3-4 à couper le souffle jusqu'au bout",
-        body: "Sept buts dans l'après-midi andalou et des nerfs mis à rude épreuve : l'Athletic Club s'est imposé 3-4 à Malaga au terme d'un match ouvert, vivant et riche en rebondissements. Un scénario parfait pour animer les discussions de la Peña.",
-        highlight: "Score final : Malaga CF 3 - 4 Athletic Club — Victoire à l'arraché en terre andalouse.",
-        comments: [
-          {
-            author: "Jonathan",
-            when: "28 déc. • 18:30",
-            text: "Quel match ! Le genre de rencontre où l'on regarde le chrono toutes les dix secondes."
-          }
-        ]
-      },
-      {
-        id: "post-13",
-        num: "N° 13",
-        tag: "San Mamés",
-        tone: "rose",
-        date: "Vendredi 20 Novembre 2026 • Bilbao (San Mamés)",
-        title: "Soirée contrariée à La Catedral face à l'Espanyol",
-        body: "Malgré l'ambiance toujours unique de San Mamés un vendredi soir, l'Athletic a buté sur un bloc bien regroupé et a concédé un revers 0-1 face au RCD Espanyol. Un coup d'arrêt qui rappelle que chaque match de Liga demande une précision maximale.",
-        highlight: "Score final : Athletic Club 0 - 1 RCD Espanyol — Réaction attendue dès le déplacement suivant.",
-        comments: [
-          {
-            author: "Andoni",
-            when: "21 nov. • 10:15",
-            text: "Dommage à la maison, mais la saison est longue et la Peña reste derrière l'équipe."
-          }
-        ]
-      },
-      {
-        id: "post-12",
-        num: "N° 12",
-        tag: "Vie de la Peña",
-        tone: "sky",
-        date: "Automne 2026 • Iparralde",
-        title: "L'esprit de la Peña : pronostics, chambrage et fidélité",
-        body: "Ce qui fait battre le cœur d'Iparraldeko Peña au fil des saisons, ce n'est pas seulement le classement : ce sont les scores audacieux, les remontées au classement, les trophées des saisons passées et ce lien fidèle entre le Pays Basque Nord et Bilbao.",
-        highlight: "Prochain grand rendez-vous : Pronostic n° 16 — Athletic Club vs Real Madrid à San Mamés.",
-        comments: [
-          {
-            author: "Pierrick",
-            when: "25 nov. • 19:05",
-            text: "Rien de tel que les pronos entre potes pour vivre chaque journée à fond."
-          }
-        ]
-      }
-    ];
-
     function getDefaultMatchId() {
       const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
       const nextOpen = sorted.find(m => !m.finished);
@@ -1801,7 +1426,6 @@
 
     let currentUser = null;
     let currentMatchId = getDefaultMatchId();
-    let currentBlogFilter = "ALL";
     let remoteData = { preds: {}, comments: {} };
 
     const logoEl = document.getElementById("pena-logo");
@@ -1840,14 +1464,6 @@
       if (!fullName) return "";
       const parts = fullName.trim().split(/\s+/);
       return parts[parts.length - 1];
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function formatMatchOptionLabel(m) {
@@ -2188,12 +1804,6 @@
       return `${cleanBase}/preds/${encodeURIComponent(matchId)}/${encodeURIComponent(memberCode)}.json`;
     }
 
-    function getPostCommentsUrl(postId) {
-      if (!window.DB_URL) return "";
-      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
-      return `${cleanBase}/comments/${encodeURIComponent(postId)}.json`;
-    }
-
     async function loadRemoteData() {
       if (!window.DB_URL) return;
       try {
@@ -2242,56 +1852,13 @@
       }
     }
 
-    window.addBlogComment = async function(postId) {
-      const inputEl = document.getElementById(`comment-input-${postId}`);
-      if (!inputEl) return;
-      const text = inputEl.value.trim();
-      if (!text) return;
-
-      const author = currentUser
-        ? (currentUser.isAdmin ? "ADMIN-PENA" : getFirstName(currentUser.name))
-        : "Supporter";
-      const now = new Date();
-      const when = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) +
-        " • " +
-        now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-
-      const newComment = { author, when, text };
-
-      if (!remoteData.comments || typeof remoteData.comments !== "object") {
-        remoteData.comments = {};
-      }
-      if (!Array.isArray(remoteData.comments[postId])) {
-        remoteData.comments[postId] = [];
-      }
-      remoteData.comments[postId].push(newComment);
-
-      inputEl.value = "";
-      renderBlog();
-
-      const commentsUrl = getPostCommentsUrl(postId);
-      if (commentsUrl) {
-        try {
-          await fetch(commentsUrl, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(remoteData.comments[postId])
-          });
-        } catch (e) {
-          console.warn("Erreur sauvegarde commentaire :", e);
-        }
-      }
-    };
-
     window.setTab = function(tab) {
       window.clearPredStatus();
-      const isPronos = (tab === "pronos");
+      const isPronos = (tab !== "palm");
       const isPalm = (tab === "palm");
-      const isBlog = (tab === "blog");
 
       document.getElementById("view-pronos").classList.toggle("hidden", !isPronos);
       document.getElementById("view-palm").classList.toggle("hidden", !isPalm);
-      document.getElementById("view-blog").classList.toggle("hidden", !isBlog);
 
       const adminPanel = document.getElementById("admin-match-panel");
       if (adminPanel) {
@@ -2300,10 +1867,8 @@
 
       document.getElementById("tab-pronos").classList.toggle("active", isPronos);
       document.getElementById("tab-palm").classList.toggle("active", isPalm);
-      document.getElementById("tab-blog").classList.toggle("active", isBlog);
 
       if (isPalm) renderPalm();
-      if (isBlog) renderBlog();
     };
 
     window.doLogin = async function() {
@@ -2369,7 +1934,6 @@
       await window.showMatch(currentMatchId);
       window.clearPredStatus();
       renderPalm();
-      renderBlog();
     };
 
     window.doLogout = function() {
@@ -2385,7 +1949,6 @@
       document.getElementById("nav").classList.add("hidden");
       document.getElementById("view-pronos").classList.add("hidden");
       document.getElementById("view-palm").classList.add("hidden");
-      document.getElementById("view-blog").classList.add("hidden");
     };
 
     function populateMatchSelect() {
@@ -2642,93 +2205,6 @@
         `;
         grid.appendChild(card);
       });
-    }
-
-    window.setBlogFilter = function(tag) {
-      currentBlogFilter = tag;
-      renderBlog();
-    };
-
-    function renderBlogFilters() {
-      const filtersEl = document.getElementById("blog-filters");
-      if (!filtersEl) return;
-
-      const tags = ["ALL", ...Array.from(new Set(window.BLOG_POSTS.map(p => p.tag)))];
-      filtersEl.innerHTML = tags.map(tag => {
-        const label = tag === "ALL" ? "Tous les articles" : tag;
-        const activeClass = currentBlogFilter === tag ? "blog-filter-btn is-selected" : "blog-filter-btn";
-        const safeTag = tag.replace(/'/g, "\\'");
-        return `<button type="button" class="${activeClass}" onclick="window.setBlogFilter('${safeTag}')">${escapeHtml(label)}</button>`;
-      }).join("");
-    }
-
-    function getCommentsForPost(post) {
-      const baseComments = Array.isArray(post.comments) ? post.comments : [];
-      const extraComments = (remoteData.comments && Array.isArray(remoteData.comments[post.id]))
-        ? remoteData.comments[post.id]
-        : [];
-      return [...baseComments, ...extraComments];
-    }
-
-    function renderBlog() {
-      const listEl = document.getElementById("blog-list");
-      if (!listEl) return;
-
-      renderBlogFilters();
-
-      const posts = currentBlogFilter === "ALL"
-        ? window.BLOG_POSTS
-        : window.BLOG_POSTS.filter(p => p.tag === currentBlogFilter);
-
-      listEl.innerHTML = posts.map(post => {
-        const toneAttr = post.tone ? ` data-tone="${escapeHtml(post.tone)}"` : "";
-        const comments = getCommentsForPost(post);
-
-        const commentsHtml = comments.length > 0
-          ? comments.map(c => `
-              <div class="blog-comment-item">
-                <div class="blog-comment-meta">
-                  <span class="blog-comment-author">${escapeHtml(c.author)}</span>
-                  <span>${escapeHtml(c.when || "")}</span>
-                </div>
-                <p class="blog-comment-text">${escapeHtml(c.text)}</p>
-              </div>
-            `).join("")
-          : `<p class="muted" style="margin:0 0 8px;">Aucun commentaire pour le moment.</p>`;
-
-        const safeId = post.id.replace(/'/g, "\\'");
-
-        return `
-          <article class="blog-post"${toneAttr}>
-            <div class="blog-meta-top">
-              <span class="blog-tag">${escapeHtml(post.tag)}</span>
-              <span class="blog-num">${escapeHtml(post.num || "")}</span>
-            </div>
-            <div class="blog-date">${escapeHtml(post.date)}</div>
-            <h3 class="blog-title">${escapeHtml(post.title)}</h3>
-            <p class="blog-body">${escapeHtml(post.body)}</p>
-            ${post.highlight ? `
-              <div class="blog-highlight">
-                <span class="blog-highlight-label">À retenir :</span>${escapeHtml(post.highlight)}
-              </div>
-            ` : ""}
-            <div class="blog-comments-section">
-              <h4 class="blog-comments-title">Commentaires (${comments.length})</h4>
-              ${commentsHtml}
-              <div class="blog-comment-form">
-                <input
-                  id="comment-input-${escapeHtml(post.id)}"
-                  class="blog-comment-input"
-                  type="text"
-                  placeholder="Ajouter un commentaire..."
-                  onkeydown="if(event.key==='Enter'){event.preventDefault();window.addBlogComment('${safeId}');}"
-                />
-                <button type="button" class="btn-red blog-comment-btn" onclick="window.addBlogComment('${safeId}')">Publier</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
     }
   </script>
 </body>
