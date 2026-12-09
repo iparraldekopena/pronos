@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iparraldeko Peña — Pronostics & Classement</title>
+  <title>Iparraldeko Peña — Pronostics &amp; Classement</title>
   <style>
     :root {
       --bg: #0c0e12;
@@ -52,34 +52,6 @@
       font-size: 0.9rem;
     }
 
-    /* Logo en haut au centre avec contour rouge */
-    .hero-logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .hero-logo-frame {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      border-radius: 14px;
-      border: 2.5px solid #dc2626;
-      background: #ffffff;
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25), 0 8px 24px rgba(220, 38, 38, 0.28);
-      max-width: 100%;
-    }
-
-    .hero-logo-img {
-      display: block;
-      max-width: 100%;
-      width: 680px;
-      max-height: 155px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
     .top-bar {
       display: flex;
       align-items: center;
@@ -95,11 +67,12 @@
       letter-spacing: 0.04em;
     }
 
-    .nav {
+    .nav-bar {
       display: flex;
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     button {
@@ -118,27 +91,16 @@
       background: #252c3b;
     }
 
-    button.active {
+    button.active,
+    button.tab-btn.active {
       background: var(--text);
       color: var(--bg);
       border-color: var(--text);
     }
 
-    button.btn-red {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    button.btn-red:hover {
-      background: var(--accent-hover);
-    }
-
-    button.btn-subtle {
-      background: transparent;
-      border-color: #3b465c;
-      font-size: 0.88rem;
-      padding: 7px 12px;
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
     }
 
     .card {
@@ -147,6 +109,23 @@
       border-radius: 14px;
       padding: 22px;
       margin-bottom: 20px;
+    }
+
+    .logo-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-box img {
+      max-width: 100%;
+      width: 480px;
+      max-height: 140px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 2px solid #dc2626;
+      background: #ffffff;
+      padding: 6px;
     }
 
     .login-row {
@@ -169,14 +148,14 @@
       font-family: inherit;
     }
 
-    .err {
+    .err-msg {
       color: #fb7185;
       margin-top: 8px;
       min-height: 1.2em;
       font-size: 0.92rem;
     }
 
-    .aupa-banner {
+    .aupa-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -189,336 +168,149 @@
       flex-wrap: wrap;
     }
 
-    .aupa-heading {
+    .aupa-title {
       margin: 0;
-      font-size: 1.95rem;
+      font-size: 1.8rem;
       font-weight: 900;
       font-style: italic;
       color: #f43f5e;
-      letter-spacing: 0.02em;
     }
 
-    .aupa-stats {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--gold);
+    .aupa-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    /* Panneau Admin */
-    .admin-card {
-      background: #121722;
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 22px;
-    }
-
-    .admin-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .admin-title {
-      margin: 0;
-      font-size: 1.12rem;
+    .aupa-pts {
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .admin-subtitle {
-      margin: 18px 0 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #fde68a;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     .admin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .score-admin-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .score-mini-input {
-      width: 90px !important;
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field-group label {
+    .admin-grid label {
+      display: block;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .field-group input,
-    .field-group select {
+    .admin-grid input,
+    .admin-grid select {
       width: 100%;
-      font-size: 0.95rem;
-      padding: 9px 11px;
     }
 
     .admin-actions {
       display: flex;
-      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .admin-msg {
+    .ok-msg {
       margin-top: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
       color: #4ade80;
+      font-weight: 700;
       min-height: 1.2em;
     }
 
-    .admin-export-box {
-      margin-top: 14px;
-      background: #0b0e14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .admin-export-box textarea {
-      width: 100%;
-      min-height: 150px;
-      background: transparent;
-      color: #e2e8f0;
-      border: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      resize: vertical;
-    }
-
-    .admin-export-box textarea:focus {
-      outline: none;
-    }
-
-    /* Bloc Pronostic */
-    .match-focus {
-      background: var(--focus-bg);
-      border: 1.5px solid #374151;
-      border-radius: 18px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .match-selector-bar {
+    .selector-wrap {
       display: flex;
       justify-content: center;
-      align-items: center;
-      background: var(--selector-bg);
-      border: 1px solid #3b4456;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin: 0 auto 18px;
-      width: fit-content;
+      margin-bottom: 16px;
+    }
+
+    .selector-wrap select {
       max-width: 100%;
+      width: 100%;
+      background: var(--selector-bg);
+      font-weight: 600;
     }
 
-    .match-selector-bar select {
-      min-width: min(100%, 440px);
-      background: #232a38;
-      color: #f8fafc;
-      border-color: #475569;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 10px 14px;
+    .match-box {
+      background: var(--focus-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
     }
 
     .match-title {
-      font-size: clamp(1.3rem, 2.7vw, 1.9rem);
+      font-size: 1.45rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.25;
-      margin: 4px 0 10px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 6px;
     }
 
-    .match-when {
-      color: #f8fafc;
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .match-venue {
-      color: #cbd5e1;
-      font-size: 1.02rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
+    .match-sub,
     .match-meta {
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .cup-rule-note {
-      margin: 8px auto 12px;
-      padding: 9px 14px;
-      max-width: 680px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+    .user-prono {
+      margin-top: 8px;
+      font-weight: 700;
       color: #fde68a;
-      font-size: 0.88rem;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    .match-user-pred {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 10px;
     }
 
     .pred-box {
       margin-top: 16px;
-      padding-top: 20px;
-      border-top: 1px solid #262d3d;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
     }
 
-    .pred-teams-row {
+    .pred-inputs {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .team-big {
-      font-size: 1.35rem;
+    .team-lbl {
       font-weight: 800;
-      min-width: 160px;
+      font-size: 1.1rem;
     }
 
-    .score-select {
-      width: 92px;
-      height: 54px;
-      text-align: center;
-      text-align-last: center;
-      font-size: 1.45rem;
-      font-weight: 800;
-      background: var(--surface-2);
-      color: #ffffff;
-      border: 1.5px solid #475569;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .score-select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .score-sep {
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .pred-ok {
-      margin-top: 10px;
-      color: #4ade80;
-      font-weight: 600;
-      min-height: 1.2em;
-    }
-
-    /* Carte Classement */
-    .standings-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .standings-top {
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .standings-main-title {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .participation-banner {
+    .banner {
       background: var(--surface-2);
       border-left: 4px solid var(--accent);
-      padding: 11px 14px;
-      border-radius: 4px;
+      padding: 10px 14px;
+      border-radius: 6px;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .cumul-sub {
-      color: #ef4444;
-      font-weight: 700;
-      font-size: 0.92rem;
       margin-bottom: 8px;
     }
 
-    .revealed-note {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+    .sub-banner {
+      color: #f87171;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .rules-bar {
+    .lock-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .rules-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.86rem;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      align-items: center;
-    }
-
-    .rule-item strong {
-      color: var(--gold);
+      margin-bottom: 14px;
     }
 
     .table-wrap {
@@ -530,58 +322,41 @@
       border-collapse: collapse;
     }
 
-    thead th {
-      background: #10141c;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 12px 12px;
-      border-bottom: 1px solid var(--border);
+    th {
       text-align: left;
-      white-space: nowrap;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
     }
 
-    thead th.right {
-      text-align: right;
-    }
-
-    tbody td {
-      padding: 11px 12px;
+    td {
+      padding: 10px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      vertical-align: middle;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr.row-champ {
+    tr.row-champ {
       background: var(--champ-bg);
-      box-shadow: inset 0 1px 0 var(--champ-border), inset 0 -1px 0 var(--champ-border);
     }
 
-    tbody tr.row-me {
+    tr.row-me {
       background: var(--me-bg);
       outline: 1px solid var(--me-border);
     }
 
     .pos-cell {
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
-      min-width: 56px;
     }
 
     .arrow-up {
       color: var(--up);
-      font-size: 0.85rem;
       margin-left: 4px;
     }
 
     .arrow-down {
       color: var(--down);
-      font-size: 0.85rem;
       margin-left: 4px;
     }
 
@@ -589,14 +364,9 @@
       font-weight: 600;
     }
 
-    .medal {
-      margin-right: 4px;
-      font-size: 0.95rem;
-    }
-
+    .medal,
     .trophy-icon {
-      margin-left: 3px;
-      font-size: 0.95rem;
+      margin-left: 4px;
     }
 
     .tenant-badge {
@@ -608,7 +378,6 @@
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 800;
-      vertical-align: middle;
     }
 
     .me-badge {
@@ -620,308 +389,166 @@
       color: #fda4af;
       font-size: 0.72rem;
       font-weight: 700;
-      vertical-align: middle;
     }
 
-    .prono-cell {
+    .prono-cell,
+    .total-cell {
       text-align: right;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
       font-weight: 700;
     }
 
     .prono-hidden {
       color: var(--muted);
       font-style: italic;
-      font-weight: 500;
     }
 
     .gain-pos {
       color: var(--up);
-      font-weight: 700;
       margin-left: 4px;
     }
 
     .gain-zero {
       color: var(--muted);
-      font-weight: 600;
       margin-left: 4px;
     }
 
-    .total-cell {
-      text-align: right;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-    }
-
-    /* Palmarès */
-    .palm-section-title {
-      margin: 0 0 14px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .palm-grid {
+    .palm-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-    }
-
-    .palm-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .palm-head {
-      background: var(--surface-2);
-      padding: 12px 16px;
-      font-weight: 800;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .palm-rows {
-      padding: 10px 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
     .palm-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .palm-row:last-child {
-      border-bottom: none;
-    }
-
-    .palm-row-first {
-      margin: 2px -6px 6px;
-      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.6);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.6) !important;
-    }
-
-    .palm-rank-1 {
-      min-width: 38px;
-      font-weight: 900;
-      color: #fde047;
-      font-size: 0.9rem;
-    }
-
-    .palm-rank-other {
-      min-width: 38px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .palm-names {
-      line-height: 1.3;
-    }
-
-    .palm-name-1 {
-      font-weight: 800;
-      font-size: 0.86rem;
-      line-height: 1.25;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .palm-icon-1 {
-      margin-left: 4px;
-      font-size: 0.9rem;
-    }
-
-    .palm-name-other {
-      color: var(--text);
-      font-weight: 400;
-    }
-
-    .build-tag {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-      opacity: 0.75;
+      padding: 12px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero-logo-wrap">
-      <div class="hero-logo-frame">
-        <img
-          id="pena-logo"
-          class="hero-logo-img"
-          src="logo-pena.jpg"
-          alt="Logo Iparraldeko Peña"
-        />
-      </div>
-    </header>
-
-    <div class="top-bar">
-      <div class="brand">IPARRALDEKO PEÑA</div>
-      <div id="nav" class="nav hidden">
-        <button id="tab-pronos" type="button" class="active" onclick="window.setTab('pronos')">Pronostics & Classement</button>
-        <button id="tab-palm" type="button" onclick="window.setTab('palm')">Palmarès</button>
-        <button type="button" onclick="window.doLogout()">Déconnexion</button>
-      </div>
+    <div id="member-logo" class="logo-box hidden">
+      <img src="logo-pena.jpg" alt="Logo Iparraldeko Peña" onerror="this.style.display='none'" />
     </div>
 
-    <div id="member-logo" class="muted hidden" style="margin-bottom: 12px;">Espace Membres — Saison en cours</div>
-
     <section id="sec-login" class="card">
-      <h1 style="margin: 0 0 8px; font-size: 1.35rem;">Connexion joueur</h1>
-      <p class="muted" style="margin: 0;">Saisis ton code membre pour accéder aux pronostics et au classement.</p>
-      <form class="login-row" onsubmit="event.preventDefault(); window.doLogin();">
-        <input id="code-in" type="text" placeholder="Code membre" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-        <button id="btn-login" type="submit" class="btn-red">Entrer</button>
-      </form>
-      <div id="login-err" class="err"></div>
+      <div class="logo-box">
+        <img src="logo-pena.jpg" alt="Logo Iparraldeko Peña" onerror="this.style.display='none'" />
+      </div>
+      <h1>Iparraldeko Peña</h1>
+      <p class="muted">Pronostics &amp; Classement — Saison 2026/27</p>
+      <div class="login-row">
+        <input id="code-in" type="text" placeholder="Ex : ALAIN-08 ou ADMIN-PENA" autocomplete="off" />
+        <button id="btn-login" type="button" onclick="window.doLogin()">Valider</button>
+      </div>
+      <div id="login-err" class="err-msg"></div>
     </section>
 
-    <section id="aupa-banner" class="aupa-banner hidden">
+    <section id="aupa-banner" class="aupa-card hidden">
       <div>
-        <h2 id="aupa-heading" class="aupa-heading">AUPA !</h2>
-        <div id="aupa-sub" class="muted"></div>
+        <div id="aupa-heading" class="aupa-title">AUPA !</div>
+        <div id="aupa-sub" class="aupa-sub"></div>
       </div>
-      <div id="aupa-stats" class="aupa-stats"></div>
+      <div id="aupa-stats" class="aupa-pts">0 pt</div>
+      <button type="button" class="btn-secondary" onclick="window.doLogout()">Déconnexion</button>
     </section>
 
-    <section id="admin-match-panel" class="admin-card hidden">
-      <div class="admin-header">
-        <h2 class="admin-title">Administration — Matchs & Scores</h2>
-        <button type="button" class="btn-subtle" onclick="window.toggleAdminExport()">Code `window.MATCHES` à copier</button>
-      </div>
-
-      <h3 class="admin-subtitle" style="margin-top:0; padding-top:0; border-top:none;">1. Enregistrer le score final d'un match</h3>
-      <div class="score-admin-row">
-        <div class="field-group" style="min-width: 240px;">
-          <label for="adm-score-match">Match concerné</label>
-          <select id="adm-score-match" onchange="window.syncAdminScoreInputs()"></select>
-        </div>
-        <div class="field-group">
-          <label for="adm-score-h">Score Domicile</label>
-          <input id="adm-score-h" class="score-mini-input" type="number" min="0" max="20" step="1" />
-        </div>
-        <div class="field-group">
-          <label for="adm-score-a">Score Extérieur</label>
-          <input id="adm-score-a" class="score-mini-input" type="number" min="0" max="20" step="1" />
-        </div>
-        <button type="button" class="btn-red" onclick="window.saveAdminMatchScore()">Enregistrer le score final</button>
-        <button type="button" class="btn-subtle" onclick="window.reopenAdminMatch()">Rouvrir le match (en cours)</button>
-      </div>
-
-      <h3 class="admin-subtitle">2. Ajouter un nouveau pronostic</h3>
-      <div class="admin-grid">
-        <div class="field-group">
-          <label for="adm-num">N° du pronostic</label>
-          <input id="adm-num" type="number" min="1" step="1" placeholder="18" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-home">Équipe domicile</label>
-          <input id="adm-home" type="text" placeholder="ATHLETIC CLUB" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-away">Équipe extérieure</label>
-          <input id="adm-away" type="text" placeholder="ADVERSAIRE" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-date">Date du match</label>
-          <input id="adm-date" type="text" placeholder="Décembre 2026" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-time">Heure du match</label>
-          <input id="adm-time" type="text" placeholder="21:00" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-stadium">Stade - Ville</label>
-          <input id="adm-stadium" type="text" placeholder="San Mamés - Bilbao" />
-        </div>
-
-        <div class="field-group">
-          <label for="adm-comp">Compétition</label>
-          <input id="adm-comp" type="text" list="comp-suggestions" placeholder="Liga, Kopa, Coupe d'Espagne..." />
-          <datalist id="comp-suggestions">
-            <option value="Liga"></option>
-            <option value="Kopa"></option>
-            <option value="Coupe d'Espagne"></option>
-            <option value="Amical"></option>
-          </datalist>
-        </div>
-      </div>
-
-      <div class="admin-actions">
-        <button type="button" class="btn-red" onclick="window.addAdminMatch()">Ajouter ce pronostic</button>
-        <span class="muted">Pense à copier le bloc `window.MATCHES` dans `index.html` pour garder les modifications après rechargement.</span>
-      </div>
-
-      <div id="admin-msg" class="admin-msg"></div>
-
-      <div id="admin-export-wrap" class="admin-export-box hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-          <span class="muted">Remplace <code>window.MATCHES</code> dans ton <code>index.html</code> par ce bloc :</span>
-          <button type="button" class="btn-subtle" onclick="window.copyAdminMatchesCode()">Copier le code</button>
-        </div>
-        <textarea id="admin-export-area" readonly></textarea>
-      </div>
-    </section>
+    <nav id="nav" class="nav-bar hidden">
+      <button id="tab-pronos" type="button" class="tab-btn active" onclick="window.switchTab('pronos')">Pronostics &amp; Classement</button>
+      <button id="tab-palm" type="button" class="tab-btn" onclick="window.switchTab('palm')">Palmarès</button>
+    </nav>
 
     <main id="view-pronos" class="hidden">
-      <section class="match-focus">
-        <div class="match-selector-bar">
+      <section id="admin-match-panel" class="card hidden">
+        <h2>Administration — Matchs &amp; Scores</h2>
+        <div class="admin-grid">
+          <div>
+            <label for="adm-num">N° Match</label>
+            <input id="adm-num" type="number" min="1" max="99" />
+          </div>
+          <div>
+            <label for="adm-comp">Compétition</label>
+            <input id="adm-comp" type="text" placeholder="Liga / Kopa" />
+          </div>
+          <div>
+            <label for="adm-home">Équipe Domicile</label>
+            <input id="adm-home" type="text" />
+          </div>
+          <div>
+            <label for="adm-away">Équipe Extérieur</label>
+            <input id="adm-away" type="text" />
+          </div>
+          <div>
+            <label for="adm-date">Date</label>
+            <input id="adm-date" type="text" placeholder="Dimanche 13 Décembre 2026" />
+          </div>
+          <div>
+            <label for="adm-time">Heure</label>
+            <input id="adm-time" type="text" placeholder="16:15" />
+          </div>
+          <div>
+            <label for="adm-stadium">Stade</label>
+            <input id="adm-stadium" type="text" />
+          </div>
+          <div>
+            <label for="adm-finished">Terminé ?</label>
+            <select id="adm-finished">
+              <option value="false">Non</option>
+              <option value="true">Oui</option>
+            </select>
+          </div>
+          <div>
+            <label for="adm-fh">Buts Domicile</label>
+            <input id="adm-fh" type="number" min="0" max="20" />
+          </div>
+          <div>
+            <label for="adm-fa">Buts Extérieur</label>
+            <input id="adm-fa" type="number" min="0" max="20" />
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button type="button" onclick="window.saveAdminMatch()">Enregistrer le match</button>
+          <button type="button" class="btn-secondary" onclick="window.addNewMatchFromAdmin()">Ajouter nouveau match</button>
+        </div>
+        <div id="adm-msg" class="ok-msg"></div>
+      </section>
+
+      <section class="card">
+        <div class="selector-wrap">
           <select id="match-select" onchange="window.showMatch(this.value)"></select>
         </div>
-        <h2 id="match-title" class="match-title"></h2>
-        <div id="match-when" class="match-when hidden"></div>
-        <div id="match-venue" class="match-venue hidden"></div>
-        <div id="match-meta" class="match-meta"></div>
-        <div id="cup-rule-note" class="cup-rule-note hidden">
-          ⚠️ Règle Kopa / Coupe d'Espagne : le pronostic donné doit être celui à la fin du temps réglementaire. Le score des prolongations ne sera pas pris en compte.
+        <div id="match-header" class="match-box">
+          <div id="match-title" class="match-title"></div>
+          <div id="match-sub" class="match-sub"></div>
+          <div id="match-meta" class="match-meta"></div>
+          <div id="user-prono-line" class="user-prono"></div>
         </div>
-        <div id="match-user-pred" class="match-user-pred"></div>
 
         <div id="pred-box" class="pred-box hidden">
-          <div class="pred-teams-row">
-            <span id="lbl-home" class="team-big"></span>
-            <select id="pred-h" class="score-select" aria-label="Buts équipe domicile" onchange="window.clearPredStatus()"></select>
-            <span class="score-sep">-</span>
-            <select id="pred-a" class="score-select" aria-label="Buts équipe extérieure" onchange="window.clearPredStatus()"></select>
-            <span id="lbl-away" class="team-big"></span>
+          <div class="pred-inputs">
+            <span id="lbl-home" class="team-lbl"></span>
+            <select id="pred-h"></select>
+            <span>-</span>
+            <select id="pred-a"></select>
+            <span id="lbl-away" class="team-lbl"></span>
           </div>
-          <button type="button" class="btn-red" onclick="window.savePred()">Valider Prono</button>
-          <div id="pred-ok" class="pred-ok"></div>
+          <button id="btn-save-pred" type="button" onclick="window.savePred()">Valider Prono</button>
+          <div id="pred-ok" class="ok-msg"></div>
         </div>
       </section>
 
-      <section class="standings-card">
-        <div class="standings-top">
-          <h2 id="standings-title" class="standings-main-title">CLASSEMENT À CE JOUR</h2>
-          <div id="participation-banner" class="participation-banner"></div>
-          <div id="cumul-sub" class="cumul-sub"></div>
-          <div id="revealed-note" class="revealed-note"></div>
-          <div class="rules-bar" aria-label="Règle de calcul des points">
-            <span class="rule-item"><strong>Score exact :</strong> 6 pts</span>
-            <span class="rule-item"><strong>Bon 1, N ou 2 :</strong> 3 pts</span>
-            <span class="rule-item"><strong>Rien de bon :</strong> 1 pt</span>
-            <span class="rule-item"><strong>Absent :</strong> 0 pt</span>
-          </div>
+      <section class="card">
+        <h2>CLASSEMENT À CE JOUR</h2>
+        <div id="participation-banner" class="banner"></div>
+        <div id="standings-subtitle" class="sub-banner"></div>
+        <div id="lock-status" class="lock-note"></div>
+        <div class="rules-strip">
+          <span>Score exact : 6 pts</span>
+          <span>Bon 1, N ou 2 : 3 pts</span>
+          <span>Rien de bon : 1 pt</span>
+          <span>Absent : 0 pt</span>
         </div>
 
         <div class="table-wrap">
@@ -930,8 +557,8 @@
               <tr>
                 <th>POS</th>
                 <th>MEMBRE</th>
-                <th id="th-prono" class="right">PRONO N° 16</th>
-                <th class="right">TOTAL</th>
+                <th id="th-prono">PRONO</th>
+                <th>TOTAL</th>
               </tr>
             </thead>
             <tbody id="lb-body"></tbody>
@@ -940,111 +567,12 @@
       </section>
     </main>
 
-    <section id="view-palm" class="hidden">
-      <h2 class="palm-section-title">Palmarès — Podiums par saison</h2>
-      <div id="palm-grid" class="palm-grid"></div>
+    <section id="view-palm" class="card hidden">
+      <h2>Palmarès</h2>
+      <div id="palm-list" class="palm-list"></div>
     </section>
-
-    <div class="build-tag">v-pronos-palm-2026-12</div>
   </div>
-
   <script>
-    window.DB_URL = window.DB_URL || "https://iparraldeko-pena-default-rtdb.europe-west1.firebasedatabase.app/pena.json";
-    window.LOGO_SRC = window.LOGO_SRC || "logo-pena.jpg";
-
-    window.clearPredStatus = function() {
-      const okEl = document.getElementById("pred-ok");
-      if (okEl) {
-        okEl.textContent = "";
-      }
-    };
-
-    // Règle de points :
-    // - Score exact : 6 pts
-    // - Bon résultat (1, N ou 2) : 3 pts
-    // - Rien de bon (prono joué mais mauvais 1/N/2) : 1 pt
-    // - Pas de prono ("-") : 0 pt
-    function computeMatchGain(predH, predA, realH, realA) {
-      if (
-        predH === null || predH === undefined || predH === "" ||
-        predA === null || predA === undefined || predA === "" ||
-        realH === null || realH === undefined || realH === "" ||
-        realA === null || realA === undefined || realA === ""
-      ) {
-        return 0;
-      }
-
-      const ph = Number(predH);
-      const pa = Number(predA);
-      const rh = Number(realH);
-      const ra = Number(realA);
-
-      if (Number.isNaN(ph) || Number.isNaN(pa) || Number.isNaN(rh) || Number.isNaN(ra)) {
-        return 0;
-      }
-
-      if (ph === rh && pa === ra) {
-        return 6;
-      }
-
-      const predDiff = ph - pa;
-      const realDiff = rh - ra;
-      const sameOutcome =
-        (predDiff > 0 && realDiff > 0) ||
-        (predDiff < 0 && realDiff < 0) ||
-        (predDiff === 0 && realDiff === 0);
-
-      if (sameOutcome) {
-        return 3;
-      }
-
-      return 1;
-    }
-
-    function parsePronoScore(pronoStr) {
-      if (!pronoStr || pronoStr === "-") return null;
-      const parts = String(pronoStr).split("-").map(s => s.trim());
-      if (parts.length !== 2 || parts[0] === "" || parts[1] === "") return null;
-      const h = Number(parts[0]);
-      const a = Number(parts[1]);
-      if (Number.isNaN(h) || Number.isNaN(a)) return null;
-      return { h, a };
-    }
-
-    function isCupCompetition(comp) {
-      if (!comp) return false;
-      const normalized = String(comp)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-      return (
-        normalized.includes("kopa") ||
-        normalized.includes("coupe d'espagne") ||
-        normalized.includes("coupe despagne") ||
-        normalized.includes("copa del rey")
-      );
-    }
-
-    function isMatchStarted(m) {
-      if (!m) return false;
-      if (m.finished) return true;
-      if (m.started === true) return true;
-      if (m.kickoffIso) {
-        const t = Date.parse(m.kickoffIso);
-        if (!Number.isNaN(t) && Date.now() >= t) return true;
-      }
-      return false;
-    }
-
-    function getRankMedal(rank) {
-      if (rank === 1) return "🥇";
-      if (rank === 2) return "🥈";
-      if (rank === 3) return "🥉";
-      return "";
-    }
-
-    // Historique des pronostics des matchs 1 à 12
     window.HISTORY_PREDS = {
       "1-JORGE-13": { prono: "2 - 0" },
       "1-JONATHAN-05": { prono: "2 - 0" },
@@ -1279,111 +807,71 @@
       "12-PIERRICK-16": { prono: "1 - 1" },
       "12-GORKA-12": { prono: "1 - 2" },
       "12-ANDONI-02": { prono: "1 - 1" },
-      "13-LOREA-01": { prono: "2 - 0" },
-      "14-LOREA-01": { prono: "0 - 2" },
-      "13-ANDONI-02": { prono: "2 - 1" },
-      "14-ANDONI-02": { prono: "1 - 2" },
-      "13-JULEN-03": { prono: "1 - 0" },
-      "14-JULEN-03": { prono: "1 - 2" },
-      "13-XABIER-04": { prono: "3 - 1" },
-      "14-XABIER-04": { prono: "2 - 2" },
-      "13-JONATHAN-05": { prono: "2 - 0" },
-      "14-JONATHAN-05": { prono: "0 - 2" },
-      "13-JEANLOUIS-06": { prono: "2 - 1" },
-      "14-JEANLOUIS-06": { prono: "1 - 2" },
-      "13-XINA-07": { prono: "3 - 1" },
-      "14-XINA-07": { prono: "0 - 2" },
-      "13-ALAIN-08": { prono: "3 - 1" },
-      "14-ALAIN-08": { prono: "1 - 3" },
-      "13-LANDER-09": { prono: "2 - 1" },
-      "14-LANDER-09": { prono: "1 - 2" },
-      "13-PIERRE-10": { prono: "1 - 1" },
-      "13-YANNICK-11": { prono: "1 - 0" },
-      "14-YANNICK-11": { prono: "1 - 1" },
-      "13-GORKA-12": { prono: "2 - 0" },
-      "14-GORKA-12": { prono: "0 - 1" },
-      "13-JORGE-13": { prono: "2 - 0" },
-      "14-JORGE-13": { prono: "0 - 0" },
-      "13-CHRISTOPHE-14": { prono: "3 - 0" },
-      "14-CHRISTOPHE-14": { prono: "1 - 3" },
-      "13-INAKI-15": { prono: "2 - 1" },
-      "14-INAKI-15": { prono: "0 - 2" },
-      "13-JEANYVES-18": { prono: "2 - 1" },
-      "14-JEANYVES-18": { prono: "1 - 2" },
-      "13-FREDERIC-17": { prono: "4 - 1" },
-      "14-PIERRICK-16": { prono: "1 - 1" },
-      "13-LUKEN-19": { prono: "2 - 0" },
-      "14-LUKEN-19": { prono: "2 - 3" },
-      "13-OLIVIER-20": { prono: "1 - 0" },
-      "14-OLIVIER-20": { prono: "0 - 1" },
-      "13-PIERRE-21": { prono: "2 - 0" },
-      "14-PIERRE-21": { prono: "1 - 2" },
-      "14-BERTRAND-25": { prono: "1 - 1" },
+      // Pronostics matchs 15 (Numancia), 16 (Real Madrid) et 17 (Rayo Vallecano)
       "15-JORGE-13": { prono: "1 - 2" },
-      "15-JEANYVES-18": { prono: "0 - 4" },
-      "15-JONATHAN-05": { prono: "0 - 2" },
-      "15-FREDERIC-17": { prono: "0 - 2" },
-      "15-LUKEN-19": { prono: "1 - 4" },
-      "15-PIERRE-10": { prono: "0 - 4" },
-      "15-XINA-07": { prono: "0 - 3" },
-      "15-OLIVIER-20": { prono: "1 - 3" },
-      "15-PIERRE-21": { prono: "0 - 3" },
-      "15-ALAIN-08": { prono: "2 - 4" },
-      "15-JULEN-03": { prono: "0 - 3" },
-      "15-LOREA-01": { prono: "1 - 4" },
-      "15-CHRISTOPHE-14": { prono: "1 - 4" },
-      "15-INAKI-15": { prono: "1 - 3" },
-      "15-LANDER-09": { prono: "1 - 3" },
-      "15-XABIER-04": { prono: "0 - 2" },
-      "15-JEANLOUIS-06": { prono: "1 - 3" },
-      "15-YANNICK-11": { prono: "1 - 3" },
-      "15-GORKA-12": { prono: "0 - 2" },
-      "15-ANDONI-02": { prono: "1 - 3" },
       "16-JORGE-13": { prono: "2 - 1" },
-      "16-JEANYVES-18": { prono: "2 - 0" },
-      "16-JONATHAN-05": { prono: "1 - 3" },
-      "16-FREDERIC-17": { prono: "2 - 3" },
-      "16-LUKEN-19": { prono: "1 - 3" },
-      "16-PIERRE-10": { prono: "0 - 4" },
-      "16-BERTRAND-25": { prono: "1 - 2" },
-      "16-ANGE-23": { prono: "1 - 0" },
-      "16-OLIVIER-20": { prono: "2 - 1" },
-      "16-PIERRE-21": { prono: "1 - 1" },
-      "16-ALAIN-08": { prono: "0 - 2" },
-      "16-JULEN-03": { prono: "1 - 2" },
-      "16-LOREA-01": { prono: "1 - 3" },
-      "16-CHRISTOPHE-14": { prono: "1 - 1" },
-      "16-INAKI-15": { prono: "2 - 1" },
-      "16-LANDER-09": { prono: "1 - 3" },
-      "16-XABIER-04": { prono: "1 - 2" },
-      "16-JEANLOUIS-06": { prono: "1 - 2" },
-      "16-PIERRICK-16": { prono: "1 - 1" },
-      "16-GORKA-12": { prono: "1 - 1" },
-      "16-ANDONI-02": { prono: "1 - 1" },
       "17-JORGE-13": { prono: "0 - 2" },
+      "15-JEANYVES-18": { prono: "0 - 4" },
+      "16-JEANYVES-18": { prono: "2 - 0" },
       "17-JEANYVES-18": { prono: "1 - 3" },
+      "15-JONATHAN-05": { prono: "0 - 2" },
+      "16-JONATHAN-05": { prono: "1 - 3" },
       "17-JONATHAN-05": { prono: "1 - 2" },
+      "15-FREDERIC-17": { prono: "0 - 2" },
+      "16-FREDERIC-17": { prono: "2 - 3" },
       "17-FREDERIC-17": { prono: "1 - 1" },
+      "15-LUKEN-19": { prono: "1 - 4" },
+      "16-LUKEN-19": { prono: "1 - 3" },
       "17-LUKEN-19": { prono: "1 - 2" },
+      "15-PIERRE-10": { prono: "0 - 4" },
+      "16-PIERRE-10": { prono: "0 - 4" },
       "17-PIERRE-10": { prono: "2 - 1" },
+      "16-BERTRAND-25": { prono: "1 - 2" },
       "17-BERTRAND-25": { prono: "0 - 1" },
+      "15-XINA-07": { prono: "0 - 3" },
       "17-XINA-07": { prono: "0 - 2" },
+      "16-ANGE-23": { prono: "1 - 0" },
+      "15-OLIVIER-20": { prono: "1 - 3" },
+      "16-OLIVIER-20": { prono: "2 - 1" },
+      "15-PIERRE-21": { prono: "0 - 3" },
+      "16-PIERRE-21": { prono: "1 - 1" },
       "17-PIERRE-21": { prono: "0 - 1" },
+      "15-ALAIN-08": { prono: "2 - 4" },
+      "16-ALAIN-08": { prono: "0 - 2" },
       "17-ALAIN-08": { prono: "1 - 0" },
+      "15-JULEN-03": { prono: "0 - 3" },
+      "16-JULEN-03": { prono: "1 - 2" },
       "17-JULEN-03": { prono: "1 - 1" },
+      "15-LOREA-01": { prono: "1 - 4" },
+      "16-LOREA-01": { prono: "1 - 3" },
       "17-LOREA-01": { prono: "1 - 1" },
+      "15-CHRISTOPHE-14": { prono: "1 - 4" },
+      "16-CHRISTOPHE-14": { prono: "1 - 1" },
       "17-CHRISTOPHE-14": { prono: "0 - 3" },
+      "15-INAKI-15": { prono: "1 - 3" },
+      "16-INAKI-15": { prono: "2 - 1" },
       "17-INAKI-15": { prono: "1 - 3" },
+      "15-LANDER-09": { prono: "1 - 3" },
+      "16-LANDER-09": { prono: "1 - 3" },
       "17-LANDER-09": { prono: "1 - 2" },
+      "15-XABIER-04": { prono: "0 - 2" },
+      "16-XABIER-04": { prono: "1 - 2" },
       "17-XABIER-04": { prono: "0 - 2" },
+      "15-JEANLOUIS-06": { prono: "1 - 3" },
+      "16-JEANLOUIS-06": { prono: "1 - 2" },
       "17-JEANLOUIS-06": { prono: "1 - 2" },
+      "15-YANNICK-11": { prono: "1 - 3" },
       "17-YANNICK-11": { prono: "1 - 1" },
+      "16-PIERRICK-16": { prono: "1 - 1" },
       "17-PIERRICK-16": { prono: "2 - 2" },
+      "15-GORKA-12": { prono: "0 - 2" },
+      "16-GORKA-12": { prono: "1 - 1" },
       "17-GORKA-12": { prono: "1 - 1" },
-      "17-ANDONI-02": { prono: "1 - 1" }    
+      "15-ANDONI-02": { prono: "1 - 3" },
+      "16-ANDONI-02": { prono: "1 - 1" },
+      "17-ANDONI-02": { prono: "1 - 1" }
     };
 
-    // 27 joueurs
     window.MEMBERS = [
       { code: "LOREA-01", name: "LABORDE Lorea", cups: 2, isTenant: false, prono13: "2 - 0", prono14: "0 - 2" },
       { code: "ANDONI-02", name: "URREIZTIETA Andoni", cups: 0, isTenant: false, prono13: "2 - 1", prono14: "1 - 2" },
@@ -1414,7 +902,6 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-", prono14: "-" }
     ];
 
-    // Matchs 1 à 17 terminés (dont m16 ATHLETIC CLUB 1-1 REAL MADRID et m17 RAYO VALLECANO 0-5 ATHLETIC CLUB) + Matchs 18 & 19 ouverts
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1437,7 +924,6 @@
       { id: "m19", num: 19, comp: "Kopa", dayName: "Jeudi", date: "17 Décembre 2026", time: "21:00", stadium: "Nuevo Los Cármenes - Granada", home: "GRANADA CF", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-17T21:00:00+01:00", fh: null, fa: null }
     ];
 
-    // Palmarès : les 3 premiers de chaque saison (de 2025/26 à 2016/17)
     window.PALM = [
       {
         title: "SAISON 2025/26",
@@ -1521,302 +1007,71 @@
       }
     ];
 
-
-    function getDefaultMatchId() {
-      const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
-      const nextOpen = sorted.find(m => !m.finished && !m.started);
-      if (nextOpen) return nextOpen.id;
-      const anyNotFinished = sorted.find(m => !m.finished);
-      if (anyNotFinished) return anyNotFinished.id;
-      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m16";
-    }
-
+    const remoteData = { preds: {}, matchesOverride: {} };
     let currentUser = null;
-    let currentMatchId = getDefaultMatchId();
-    let remoteData = { preds: {}, comments: {} };
-
-    const logoEl = document.getElementById("pena-logo");
-    if (logoEl && window.LOGO_SRC) {
-      logoEl.src = window.LOGO_SRC;
-    }
-
-    function initScoreSelects() {
-      const ids = ["pred-h", "pred-a"];
-      ids.forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = "";
-        const emptyOpt = document.createElement("option");
-        emptyOpt.value = "";
-        emptyOpt.textContent = "—";
-        sel.appendChild(emptyOpt);
-
-        for (let i = 0; i <= 15; i++) {
-          const opt = document.createElement("option");
-          opt.value = String(i);
-          opt.textContent = String(i);
-          sel.appendChild(opt);
-        }
-      });
-    }
-
-    initScoreSelects();
-    window.clearPredStatus();
+    let currentMatchId = null;
 
     function ptsWord(n) {
-      return (n === 0 || n === 1) ? "pt" : "pts";
+      return Math.abs(Number(n) || 0) > 1 ? "pts" : "pt";
     }
 
     function getFirstName(fullName) {
-      if (!fullName) return "";
-      const parts = fullName.trim().split(/\s+/);
-      return parts[parts.length - 1];
+      const parts = String(fullName || "").trim().split(/\s+/);
+      return parts.length > 1 ? parts[parts.length - 1] : (parts[0] || "");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function parsePronoScore(str) {
+      if (!str || str === "-") return null;
+      const m = String(str).match(/(\d+)\s*-\s*(\d+)/);
+      if (!m) return null;
+      return { h: Number(m[1]), a: Number(m[2]) };
     }
 
-    function formatMatchOptionLabel(m) {
-      const compPrefix = m.comp ? `[${m.comp}] ` : "";
-      if (m.finished && m.fh !== null && m.fa !== null) {
-        return `Pronostic n° ${m.num} — ${compPrefix}${m.home} ${m.fh}-${m.fa} ${m.away}`;
-      }
-      const whenLabel = [m.date, m.time].filter(Boolean).join(" - ");
-      return `Pronostic n° ${m.num} — ${compPrefix}${m.home} vs ${m.away}${whenLabel ? ` (${whenLabel})` : ""}`;
+    function computeMatchGain(predH, predA, realH, realA) {
+      if (
+        predH === null || predH === undefined || predH === "" ||
+        predA === null || predA === undefined || predA === "" ||
+        realH === null || realH === undefined || realH === "" ||
+        realA === null || realA === undefined || realA === ""
+      ) return 0;
+
+      const ph = Number(predH), pa = Number(predA), rh = Number(realH), ra = Number(realA);
+      if ([ph, pa, rh, ra].some(Number.isNaN)) return 0;
+
+      if (ph === rh && pa === ra) return 6;
+      const pd = ph - pa;
+      const rd = rh - ra;
+      if ((pd > 0 && rd > 0) || (pd < 0 && rd < 0) || (pd === 0 && rd === 0)) return 3;
+      return 1;
     }
 
-    function formatUserPronoScore(pronoStr) {
-      const parsed = parsePronoScore(pronoStr);
-      if (!parsed) return "-";
-      return `${parsed.h}-${parsed.a}`;
+    function getRankMedal(rank) {
+      if (rank === 1) return "🥇";
+      if (rank === 2) return "🥈";
+      if (rank === 3) return "🥉";
+      return "";
     }
 
-    function getNextMatchNumber() {
-      const maxNum = window.MATCHES.reduce((acc, m) => Math.max(acc, Number(m.num) || 0), 0);
-      return maxNum + 1;
+    function isMatchStarted(m) {
+      if (!m) return false;
+      if (m.finished || m.started) return true;
+      if (m.kickoffIso) {
+        const t = Date.parse(m.kickoffIso);
+        if (!Number.isNaN(t) && Date.now() >= t) return true;
+      }
+      return false;
     }
 
-    function populateAdminScoreSelect(preferredId) {
-      const sel = document.getElementById("adm-score-match");
-      if (!sel) return;
-      sel.innerHTML = "";
-      const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
-      sorted.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = formatMatchOptionLabel(m);
-        sel.appendChild(opt);
-      });
-      if (preferredId && sorted.some(m => m.id === preferredId)) {
-        sel.value = preferredId;
-      } else {
-        const latestFinished = [...sorted].reverse().find(m => m.finished);
-        sel.value = latestFinished ? latestFinished.id : (sorted[0] ? sorted[0].id : "");
-      }
-      window.syncAdminScoreInputs();
+    function getDefaultMatchId() {
+      const open = window.MATCHES.find(m => !m.finished && !isMatchStarted(m));
+      if (open) return open.id;
+      const sorted = [...window.MATCHES].sort((a, b) => b.num - a.num);
+      return sorted[0] ? sorted[0].id : "m1";
     }
-
-    window.syncAdminScoreInputs = function() {
-      const sel = document.getElementById("adm-score-match");
-      const hInp = document.getElementById("adm-score-h");
-      const aInp = document.getElementById("adm-score-a");
-      if (!sel || !hInp || !aInp) return;
-      const m = window.MATCHES.find(x => x.id === sel.value);
-      if (!m) return;
-      hInp.value = (m.fh !== null && m.fh !== undefined) ? String(m.fh) : "";
-      aInp.value = (m.fa !== null && m.fa !== undefined) ? String(m.fa) : "";
-    };
-
-    window.saveAdminMatchScore = async function() {
-      const msgEl = document.getElementById("admin-msg");
-      if (msgEl) msgEl.textContent = "";
-      if (!currentUser || !currentUser.isAdmin) {
-        if (msgEl) msgEl.textContent = "Action réservée à ADMIN-PENA.";
-        return;
-      }
-      const sel = document.getElementById("adm-score-match");
-      const hRaw = document.getElementById("adm-score-h").value;
-      const aRaw = document.getElementById("adm-score-a").value;
-      const m = window.MATCHES.find(x => x.id === sel.value);
-      if (!m) return;
-
-      const fh = Number(hRaw);
-      const fa = Number(aRaw);
-      if (hRaw === "" || aRaw === "" || Number.isNaN(fh) || Number.isNaN(fa) || fh < 0 || fa < 0) {
-        if (msgEl) msgEl.textContent = "Merci de saisir un score domicile et extérieur valide (0 ou plus).";
-        return;
-      }
-
-      m.fh = fh;
-      m.fa = fa;
-      m.finished = true;
-      m.started = true;
-
-      populateMatchSelect();
-      populateAdminScoreSelect(m.id);
-      refreshAdminExportArea();
-      await window.showMatch(m.id);
-
-      if (msgEl) {
-        msgEl.textContent = `Score final enregistré pour le Pronostic n° ${m.num} : ${m.home} ${fh}-${fa} ${m.away}. Classement mis à jour.`;
-      }
-    };
-
-    window.reopenAdminMatch = async function() {
-      const msgEl = document.getElementById("admin-msg");
-      if (msgEl) msgEl.textContent = "";
-      if (!currentUser || !currentUser.isAdmin) return;
-      const sel = document.getElementById("adm-score-match");
-      const m = window.MATCHES.find(x => x.id === sel.value);
-      if (!m) return;
-
-      m.finished = false;
-      m.started = false;
-      m.fh = null;
-      m.fa = null;
-
-      populateMatchSelect();
-      populateAdminScoreSelect(m.id);
-      refreshAdminExportArea();
-      await window.showMatch(m.id);
-
-      if (msgEl) {
-        msgEl.textContent = `Pronostic n° ${m.num} repassé en match ouvert.`;
-      }
-    };
-
-    function prepareAdminFormDefaults() {
-      const numEl = document.getElementById("adm-num");
-      const homeEl = document.getElementById("adm-home");
-      const awayEl = document.getElementById("adm-away");
-      const dateEl = document.getElementById("adm-date");
-      const timeEl = document.getElementById("adm-time");
-      const stadiumEl = document.getElementById("adm-stadium");
-      const compEl = document.getElementById("adm-comp");
-
-      if (numEl) numEl.value = String(getNextMatchNumber());
-      if (homeEl && !homeEl.value) homeEl.value = "ATHLETIC CLUB";
-      if (awayEl) awayEl.value = "";
-      if (dateEl) dateEl.value = "";
-      if (timeEl) timeEl.value = "";
-      if (stadiumEl && !stadiumEl.value) stadiumEl.value = "San Mamés - Bilbao";
-      if (compEl && !compEl.value) compEl.value = "Liga";
-      populateAdminScoreSelect(currentMatchId);
-    }
-
-    function refreshAdminExportArea() {
-      const area = document.getElementById("admin-export-area");
-      if (!area) return;
-      const serialized = window.MATCHES.map(m => "      " + JSON.stringify(m)).join(",\n");
-      area.value = `window.MATCHES = [\n${serialized}\n    ];`;
-    }
-
-    window.toggleAdminExport = function() {
-      const wrap = document.getElementById("admin-export-wrap");
-      if (!wrap) return;
-      wrap.classList.toggle("hidden");
-      if (!wrap.classList.contains("hidden")) {
-        refreshAdminExportArea();
-      }
-    };
-
-    window.copyAdminMatchesCode = async function() {
-      const area = document.getElementById("admin-export-area");
-      const msgEl = document.getElementById("admin-msg");
-      if (!area) return;
-      refreshAdminExportArea();
-      try {
-        await navigator.clipboard.writeText(area.value);
-        if (msgEl) msgEl.textContent = "Bloc window.MATCHES copié dans le presse-papiers.";
-      } catch (e) {
-        area.select();
-        document.execCommand("copy");
-        if (msgEl) msgEl.textContent = "Bloc window.MATCHES sélectionné / copié.";
-      }
-    };
-
-    window.addAdminMatch = async function() {
-      const msgEl = document.getElementById("admin-msg");
-      if (msgEl) msgEl.textContent = "";
-
-      if (!currentUser || !currentUser.isAdmin) {
-        if (msgEl) msgEl.textContent = "Action réservée à ADMIN-PENA.";
-        return;
-      }
-
-      const numRaw = document.getElementById("adm-num").value;
-      const homeRaw = document.getElementById("adm-home").value.trim().toUpperCase();
-      const awayRaw = document.getElementById("adm-away").value.trim().toUpperCase();
-      const dateRaw = document.getElementById("adm-date").value.trim();
-      const timeRaw = document.getElementById("adm-time").value.trim();
-      const stadiumRaw = document.getElementById("adm-stadium").value.trim();
-      const compRaw = document.getElementById("adm-comp").value.trim() || "Liga";
-
-      const num = Number(numRaw);
-      if (!num || Number.isNaN(num) || num < 1) {
-        if (msgEl) msgEl.textContent = "Merci d'indiquer un numéro de pronostic valide.";
-        return;
-      }
-      if (!homeRaw || !awayRaw) {
-        if (msgEl) msgEl.textContent = "Merci de renseigner les deux équipes.";
-        return;
-      }
-      if (!dateRaw) {
-        if (msgEl) msgEl.textContent = "Merci d'indiquer la date du match.";
-        return;
-      }
-      if (!timeRaw) {
-        if (msgEl) msgEl.textContent = "Merci d'indiquer l'heure du match.";
-        return;
-      }
-      if (!stadiumRaw) {
-        if (msgEl) msgEl.textContent = "Merci d'indiquer le stade et la ville.";
-        return;
-      }
-
-      const newId = `m${num}`;
-      const newMatch = {
-        id: newId,
-        num: num,
-        comp: compRaw,
-        dayName: "",
-        date: dateRaw,
-        time: timeRaw,
-        stadium: stadiumRaw,
-        home: homeRaw,
-        away: awayRaw,
-        finished: false,
-        started: false,
-        fh: null,
-        fa: null
-      };
-
-      window.MATCHES.push(newMatch);
-      window.MATCHES.sort((a, b) => a.num - b.num);
-
-      currentMatchId = newId;
-      populateMatchSelect();
-      populateAdminScoreSelect(newId);
-      await window.showMatch(newId);
-      refreshAdminExportArea();
-
-      document.getElementById("adm-num").value = String(getNextMatchNumber());
-      document.getElementById("adm-away").value = "";
-      document.getElementById("adm-date").value = "";
-      document.getElementById("adm-time").value = "";
-
-      if (msgEl) {
-        msgEl.textContent = `Pronostic n° ${num} ajouté (${compRaw} — ${homeRaw} vs ${awayRaw}, ${dateRaw} - ${timeRaw}, ${stadiumRaw}).`;
-      }
-    };
 
     function getMemberMatchEntry(member, matchObj) {
-      const num = matchObj ? matchObj.num : 15;
+      if (!member || !matchObj) return { pronoStr: "-", gain: 0, hasPred: false };
+      const num = Number(matchObj.num);
       const matchPreds = (remoteData.preds && remoteData.preds[matchObj.id]) || {};
       const p = matchPreds[member.code];
 
@@ -1828,25 +1083,25 @@
         pronoStr = `${p.h} - ${p.a}`;
         parsed = { h: Number(p.h), a: Number(p.a) };
         hasPred = true;
-      } else if (num === 14 && member.prono14 && member.prono14 !== "-") {
-        pronoStr = member.prono14;
-        parsed = parsePronoScore(member.prono14);
-        hasPred = true;
-      } else if (num === 13 && member.prono13 && member.prono13 !== "-") {
-        pronoStr = member.prono13;
-        parsed = parsePronoScore(member.prono13);
-        hasPred = true;
-      } else if (num >= 1 && num <= 12) {
-        const hist = window.HISTORY_PREDS[`${num}-${member.code}`];
+      } else {
+        const hist = window.HISTORY_PREDS && window.HISTORY_PREDS[`${num}-${member.code}`];
         if (hist && hist.prono && hist.prono !== "-") {
           pronoStr = hist.prono;
           parsed = parsePronoScore(hist.prono);
-          hasPred = true;
+          hasPred = Boolean(parsed);
+        } else if (num === 14 && member.prono14 && member.prono14 !== "-") {
+          pronoStr = member.prono14;
+          parsed = parsePronoScore(member.prono14);
+          hasPred = Boolean(parsed);
+        } else if (num === 13 && member.prono13 && member.prono13 !== "-") {
+          pronoStr = member.prono13;
+          parsed = parsePronoScore(member.prono13);
+          hasPred = Boolean(parsed);
         }
       }
 
       let gain = 0;
-      if (hasPred && parsed && matchObj && matchObj.finished && matchObj.fh !== null && matchObj.fa !== null) {
+      if (hasPred && parsed && matchObj.finished && matchObj.fh !== null && matchObj.fa !== null) {
         gain = computeMatchGain(parsed.h, parsed.a, matchObj.fh, matchObj.fa);
       }
 
@@ -1855,20 +1110,19 @@
 
     function getScoredUpToNum(matchObj) {
       if (!matchObj) return 0;
-      if (matchObj.finished) return matchObj.num;
-      const finishedBefore = window.MATCHES
-        .filter(m => m.finished && m.num < matchObj.num)
+      if (matchObj.finished) return Number(matchObj.num);
+      return window.MATCHES
+        .filter(m => m.finished && Number(m.num) < Number(matchObj.num))
         .reduce((acc, m) => Math.max(acc, Number(m.num) || 0), 0);
-      return finishedBefore;
     }
 
     function computeStandingsForMatch(matchObj) {
-      const targetNum = matchObj ? matchObj.num : 15;
+      const targetNum = matchObj ? Number(matchObj.num) : 17;
       const scoredUpTo = getScoredUpToNum(matchObj);
 
       const scoredMatches = window.MATCHES
-        .filter(m => m.finished && m.num <= scoredUpTo)
-        .sort((a, b) => a.num - b.num);
+        .filter(m => m.finished && Number(m.num) <= scoredUpTo)
+        .sort((a, b) => Number(a.num) - Number(b.num));
 
       const rows = window.MEMBERS.map(m => {
         let totalPts = 0;
@@ -1878,7 +1132,6 @@
         });
 
         const currentEntry = getMemberMatchEntry(m, matchObj);
-
         return {
           ...m,
           pronoStr: currentEntry.pronoStr,
@@ -1893,7 +1146,7 @@
         return a.name.localeCompare(b.name, "fr", { sensitivity: "base" });
       });
 
-      let rankMap = {};
+      const rankMap = {};
       let lastPts = null;
       let currentRank = 0;
 
@@ -1913,361 +1166,77 @@
       return { rows, rankMap, scoredUpTo, targetNum };
     }
 
-    function getPlayerPredUrl(matchId, memberCode) {
-      if (!window.DB_URL) return "";
-      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
-      return `${cleanBase}/preds/${encodeURIComponent(matchId)}/${encodeURIComponent(memberCode)}.json`;
-    }
-
-    function getPostCommentsUrl(postId) {
-      if (!window.DB_URL) return "";
-      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
-      return `${cleanBase}/comments/${encodeURIComponent(postId)}.json`;
-    }
-
-    async function loadRemoteData() {
-      if (!window.DB_URL) return;
-      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
-      try {
-        const sep = window.DB_URL.includes("?") ? "&" : "?";
-        const opts = { cache: "no-store" };
-        if (controller) opts.signal = controller.signal;
-        const res = await fetch(window.DB_URL + sep + "_ts=" + Date.now(), opts);
-        if (res.ok) {
-          const json = await res.json();
-          if (json && typeof json === "object") {
-            remoteData = {
-              preds: json.preds || {},
-              comments: json.comments || {}
-            };
-          } else {
-            remoteData = { preds: {}, comments: {} };
-          }
-        }
-      } catch (e) {
-        console.warn("Erreur ou délai dépassé lecture base :", e);
-      } finally {
-        if (timer) clearTimeout(timer);
+    function populateScoreSelects() {
+      const hSel = document.getElementById("pred-h");
+      const aSel = document.getElementById("pred-a");
+      if (!hSel || !aSel || hSel.options.length > 0) return;
+      hSel.add(new Option("—", ""));
+      aSel.add(new Option("—", ""));
+      for (let i = 0; i <= 15; i++) {
+        hSel.add(new Option(String(i), String(i)));
+        aSel.add(new Option(String(i), String(i)));
       }
     }
-
-    async function saveSinglePred(matchId, memberCode, hNum, aNum) {
-      if (!remoteData.preds || typeof remoteData.preds !== "object") {
-        remoteData.preds = {};
-      }
-      if (!remoteData.preds[matchId] || typeof remoteData.preds[matchId] !== "object") {
-        remoteData.preds[matchId] = {};
-      }
-      remoteData.preds[matchId][memberCode] = { h: hNum, a: aNum };
-
-      const targetUrl = getPlayerPredUrl(matchId, memberCode);
-      if (!targetUrl) return true;
-
-      try {
-        const res = await fetch(targetUrl, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ h: hNum, a: aNum })
-        });
-        if (!res.ok) return false;
-        await loadRemoteData();
-        return true;
-      } catch (e) {
-        console.warn("Erreur sauvegarde base :", e);
-        return false;
-      }
-    }
-
-
-    window.setTab = function(tab) {
-      window.clearPredStatus();
-      const isPronos = (tab !== "palm");
-      const isPalm = (tab === "palm");
-
-      document.getElementById("view-pronos").classList.toggle("hidden", !isPronos);
-      document.getElementById("view-palm").classList.toggle("hidden", !isPalm);
-
-      const adminPanel = document.getElementById("admin-match-panel");
-      if (adminPanel) {
-        adminPanel.classList.toggle("hidden", !(isPronos && currentUser && currentUser.isAdmin));
-      }
-
-      document.getElementById("tab-pronos").classList.toggle("active", isPronos);
-      document.getElementById("tab-palm").classList.toggle("active", isPalm);
-
-      if (isPalm) renderPalm();
-    };
-
-    window.doLogin = async function() {
-      const inputEl = document.getElementById("code-in");
-      const errEl = document.getElementById("login-err");
-      try {
-        window.clearPredStatus();
-        const raw = (inputEl ? inputEl.value : "").trim().toUpperCase();
-        if (errEl) errEl.textContent = "";
-
-        if (!raw) {
-          if (errEl) errEl.textContent = "Merci de saisir un code.";
-          return;
-        }
-
-        if (raw === "ADMIN-PENA") {
-          currentUser = { code: "ADMIN-PENA", name: "Administrateur Peña", points: 0, isAdmin: true };
-        } else {
-          const found = window.MEMBERS.find(m => String(m.code || "").trim().toUpperCase() === raw);
-          if (!found) {
-            if (errEl) errEl.textContent = `Code "${raw}" non trouvé.`;
-            return;
-          }
-          currentUser = { ...found, isAdmin: false };
-        }
-
-        currentMatchId = getDefaultMatchId();
-
-        document.getElementById("sec-login").classList.add("hidden");
-        document.getElementById("member-logo").classList.remove("hidden");
-        document.getElementById("aupa-banner").classList.remove("hidden");
-        document.getElementById("nav").classList.remove("hidden");
-        document.getElementById("view-pronos").classList.remove("hidden");
-
-        const adminPanel = document.getElementById("admin-match-panel");
-        if (adminPanel) {
-          adminPanel.classList.toggle("hidden", !currentUser.isAdmin);
-        }
-        if (currentUser.isAdmin) {
-          prepareAdminFormDefaults();
-          refreshAdminExportArea();
-        }
-
-        const firstName = currentUser.isAdmin ? "ADMIN" : getFirstName(currentUser.name).toUpperCase();
-        document.getElementById("aupa-heading").textContent = `AUPA ${firstName} !`;
-        document.getElementById("aupa-sub").textContent = currentUser.isAdmin
-          ? "Mode administrateur actif"
-          : `Code : ${currentUser.code}`;
-
-        const latestFinishedMatch = [...window.MATCHES]
-          .filter(m => m.finished)
-          .sort((a, b) => b.num - a.num)[0] || window.MATCHES[0];
-        const latestStanding = computeStandingsForMatch(latestFinishedMatch);
-        const userRow = latestStanding.rows.find(r => r.code === currentUser.code);
-        const displayPts = userRow ? userRow.calcPoints : 0;
-
-        document.getElementById("aupa-stats").textContent = currentUser.isAdmin
-          ? `${window.MEMBERS.length} joueurs`
-          : `${displayPts} ${ptsWord(displayPts)}`;
-
-        populateMatchSelect();
-        renderPalm();
-        await window.showMatch(currentMatchId);
-        window.clearPredStatus();
-      } catch (err) {
-        console.error("Erreur connexion :", err);
-        if (errEl) errEl.textContent = "Erreur lors de la connexion : " + (err && err.message ? err.message : err);
-      }
-    };
-
-    window.doLogout = function() {
-      currentUser = null;
-      currentMatchId = getDefaultMatchId();
-      document.getElementById("code-in").value = "";
-      document.getElementById("login-err").textContent = "";
-      window.clearPredStatus();
-      document.getElementById("sec-login").classList.remove("hidden");
-      document.getElementById("member-logo").classList.add("hidden");
-      document.getElementById("aupa-banner").classList.add("hidden");
-      document.getElementById("admin-match-panel").classList.add("hidden");
-      document.getElementById("nav").classList.add("hidden");
-      document.getElementById("view-pronos").classList.add("hidden");
-      document.getElementById("view-palm").classList.add("hidden");
-    };
 
     function populateMatchSelect() {
       const sel = document.getElementById("match-select");
+      if (!sel) return;
       sel.innerHTML = "";
-      window.MATCHES.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = formatMatchOptionLabel(m);
-        sel.appendChild(opt);
-      });
-      sel.value = currentMatchId;
+      [...window.MATCHES]
+        .sort((a, b) => Number(b.num) - Number(a.num))
+        .forEach(m => {
+          const tag = m.finished ? `Terminé (${m.fh}-${m.fa})` : (isMatchStarted(m) ? "En cours" : "Ouvert");
+          const label = `Pronostic n° ${m.num} — [${m.comp}] ${m.home} vs ${m.away} (${m.date} - ${m.time}) • ${tag}`;
+          const opt = new Option(label, m.id);
+          if (m.id === currentMatchId) opt.selected = true;
+          sel.add(opt);
+        });
     }
-
-    function renderMatchNow(matchId) {
-      currentMatchId = matchId;
-      window.clearPredStatus();
-
-      const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
-      document.getElementById("match-select").value = m.id;
-      document.getElementById("th-prono").textContent = `PRONO N° ${m.num}`;
-
-      const datePart = [m.dayName, m.date].filter(Boolean).join(" ");
-      const started = isMatchStarted(m);
-      const revealedNoteEl = document.getElementById("revealed-note");
-      const standingsTitleEl = document.getElementById("standings-title");
-      const cumulSubEl = document.getElementById("cumul-sub");
-      const cupNoteEl = document.getElementById("cup-rule-note");
-
-      if (cupNoteEl) {
-        cupNoteEl.classList.toggle("hidden", !isCupCompetition(m.comp));
-      }
-
-      if (m.finished) {
-        standingsTitleEl.textContent = `CLASSEMENT À L'ISSUE DU PRONOSTIC N° ${m.num}`;
-        cumulSubEl.textContent = datePart
-          ? `Classement cumulé à la fin du Pronostic n° ${m.num} (${datePart})`
-          : `Classement cumulé à la fin du Pronostic n° ${m.num}`;
-        revealedNoteEl.textContent = "🔒 Pronostic terminé";
-      } else {
-        const prevFinished = window.MATCHES
-          .filter(x => x.finished && x.num < m.num)
-          .sort((a, b) => b.num - a.num)[0];
-        standingsTitleEl.textContent = "CLASSEMENT À CE JOUR";
-        cumulSubEl.textContent = prevFinished
-          ? `Classement cumulé à l'issue du Pronostic n° ${prevFinished.num} (Pronostic n° ${m.num} en cours)`
-          : `Pronostic n° ${m.num} en cours`;
-        revealedNoteEl.textContent = started
-          ? "🔒 Pronostic bloqué (match commencé — points attribués après le match)"
-          : "🙈 Pronostics des autres joueurs masqués avant le début du match";
-      }
-
-      const titleEl = document.getElementById("match-title");
-      const whenEl = document.getElementById("match-when");
-      const venueEl = document.getElementById("match-venue");
-      const metaEl = document.getElementById("match-meta");
-      const userPredEl = document.getElementById("match-user-pred");
-      const predBox = document.getElementById("pred-box");
-
-      if (m.finished) {
-        const scoreLabel = (m.fh !== null && m.fa !== null) ? `${m.fh}-${m.fa}` : "vs";
-        titleEl.textContent = `${m.home} ${scoreLabel} ${m.away}`;
-        whenEl.classList.add("hidden");
-        venueEl.classList.add("hidden");
-        const infoParts = [`Pronostic n° ${m.num}`, m.comp, datePart, m.time, m.stadium].filter(Boolean);
-        metaEl.textContent = infoParts.join(" - ");
-        predBox.classList.add("hidden");
-      } else if (started) {
-        titleEl.textContent = `Pronostic n° ${m.num} - ${m.home} vs ${m.away}`;
-        whenEl.classList.add("hidden");
-        venueEl.classList.add("hidden");
-        const infoParts = [m.comp, datePart, m.time, m.stadium].filter(Boolean);
-        metaEl.textContent = infoParts.join(" - ");
-        predBox.classList.add("hidden");
-      } else {
-        titleEl.textContent = `Pronostic n° ${m.num} - ${m.home} vs ${m.away}`;
-
-        const whenLine = [datePart, m.time].filter(Boolean).join(" - ");
-        if (whenLine) {
-          whenEl.textContent = whenLine;
-          whenEl.classList.remove("hidden");
-        } else {
-          whenEl.classList.add("hidden");
-        }
-
-        if (m.stadium) {
-          venueEl.textContent = m.stadium;
-          venueEl.classList.remove("hidden");
-        } else {
-          venueEl.classList.add("hidden");
-        }
-
-        metaEl.textContent = `${m.comp || "Match"} — Pronostic ouvert`;
-        predBox.classList.remove("hidden");
-        document.getElementById("lbl-home").textContent = m.home;
-        document.getElementById("lbl-away").textContent = m.away;
-
-        const existing = (remoteData.preds && remoteData.preds[m.id] && currentUser)
-          ? remoteData.preds[m.id][currentUser.code]
-          : null;
-        document.getElementById("pred-h").value = (existing && existing.h !== undefined && existing.h !== "") ? String(existing.h) : "";
-        document.getElementById("pred-a").value = (existing && existing.a !== undefined && existing.a !== "") ? String(existing.a) : "";
-      }
-
-      if (!currentUser) {
-        userPredEl.textContent = "";
-      } else if (currentUser.isAdmin) {
-        userPredEl.textContent = `Ton Pronostic : ${m.home} - ${m.away}`;
-      } else {
-        const memberObj = window.MEMBERS.find(x => x.code === currentUser.code) || currentUser;
-        const entry = getMemberMatchEntry(memberObj, m);
-        const formattedScore = formatUserPronoScore(entry.pronoStr);
-        userPredEl.textContent = `Ton Pronostic : ${m.home} ${formattedScore} ${m.away}`;
-      }
-
-      renderLeaderboard(m);
-      window.clearPredStatus();
-    };
-
-
-    window.showMatch = async function(matchId) {
-      renderMatchNow(matchId);
-      await loadRemoteData();
-      if (currentMatchId === matchId) {
-        renderMatchNow(matchId);
-      }
-    };
-
-    window.savePred = async function() {
-      const okEl = document.getElementById("pred-ok");
-      window.clearPredStatus();
-
-      if (!currentUser || currentUser.isAdmin) {
-        if (okEl) okEl.textContent = "Connecte-toi avec un code joueur pour valider un prono.";
-        return;
-      }
-
-      const m = window.MATCHES.find(x => x.id === currentMatchId) || window.MATCHES[0];
-      if (isMatchStarted(m)) {
-        if (okEl) okEl.textContent = "Le match a commencé : les pronostics sont fermés.";
-        await window.showMatch(m.id);
-        return;
-      }
-
-      const hVal = document.getElementById("pred-h").value;
-      const aVal = document.getElementById("pred-a").value;
-      if (hVal === "" || aVal === "") {
-        if (okEl) okEl.textContent = "Merci de sélectionner les deux scores.";
-        return;
-      }
-
-      const saved = await saveSinglePred(currentMatchId, currentUser.code, Number(hVal), Number(aVal));
-      await window.showMatch(m.id);
-      if (okEl) {
-        okEl.textContent = saved
-          ? "PRONO ENREGISTRÉ"
-          : "Enregistré localement (vérifie les règles Firebase si besoin).";
-      }
-    };
 
     function renderLeaderboard(matchObj) {
       const tbody = document.getElementById("lb-body");
       const banner = document.getElementById("participation-banner");
-      tbody.innerHTML = "";
+      const subBanner = document.getElementById("standings-subtitle");
+      const lockEl = document.getElementById("lock-status");
+      const thProno = document.getElementById("th-prono");
+      if (!tbody || !matchObj) return;
 
-      const matchNum = matchObj ? matchObj.num : 15;
+      tbody.innerHTML = "";
+      const matchNum = Number(matchObj.num);
+      if (thProno) thProno.textContent = `PRONO N° ${matchNum}`;
+
       const started = isMatchStarted(matchObj);
       const { rows, scoredUpTo } = computeStandingsForMatch(matchObj);
-
-      const prevMatchObj = scoredUpTo > 1
-        ? window.MATCHES.find(x => x.num === scoredUpTo - 1)
-        : null;
+      const prevMatchObj = scoredUpTo > 1 ? window.MATCHES.find(x => Number(x.num) === scoredUpTo - 1) : null;
       const prevRankMap = prevMatchObj ? computeStandingsForMatch(prevMatchObj).rankMap : {};
 
       const totalMembers = rows.length;
       const submitted = rows.filter(r => r.hasPred).length;
       const pct = totalMembers > 0 ? Math.round((submitted / totalMembers) * 100) : 0;
-      banner.textContent = `Taux de Participation pour le pronostic n° ${matchNum} : ${pct}% (${submitted}/${totalMembers} participants)`;
+      if (banner) banner.textContent = `Taux de Participation pour le pronostic n° ${matchNum} : ${pct}% (${submitted}/${totalMembers} participants)`;
+
+      if (subBanner) {
+        subBanner.textContent = matchObj.finished
+          ? `Classement cumulé à l'issue du Pronostic n° ${scoredUpTo} (Score réel : ${matchObj.fh} - ${matchObj.fa})`
+          : `Classement cumulé à l'issue du Pronostic n° ${scoredUpTo} (Pronostic n° ${matchNum} en cours)`;
+      }
+
+      if (lockEl) {
+        if (matchObj.finished) {
+          lockEl.textContent = `✅ Match terminé (${matchObj.home} ${matchObj.fh} - ${matchObj.fa} ${matchObj.away}) — points attribués`;
+        } else if (started) {
+          lockEl.textContent = "🔒 Pronostic bloqué (match commencé — points attribués après le match)";
+        } else {
+          lockEl.textContent = "🔓 Pronostics des autres joueurs masqués avant le début du match";
+        }
+      }
 
       rows.forEach(m => {
         let arrowHtml = "";
         if (m.showPos && prevMatchObj && prevRankMap[m.code] !== undefined) {
           const prevPos = prevRankMap[m.code];
-          if (m.calcPos < prevPos) {
-            arrowHtml = `<span class="arrow-up" title="En hausse">▲</span>`;
-          } else if (m.calcPos > prevPos) {
-            arrowHtml = `<span class="arrow-down" title="En baisse">▼</span>`;
-          }
+          if (m.calcPos < prevPos) arrowHtml = `<span class="arrow-up" title="En hausse">▲</span>`;
+          else if (m.calcPos > prevPos) arrowHtml = `<span class="arrow-down" title="En baisse">▼</span>`;
         }
 
         const medalHtml = m.medal ? `<span class="medal">${m.medal}</span>` : "";
@@ -2275,13 +1244,12 @@
         const tenantHtml = m.isTenant ? `<span class="tenant-badge">Tenant du Titre</span>` : "";
         const isMe = Boolean(currentUser && !currentUser.isAdmin && currentUser.code === m.code);
         const meBadge = isMe ? `<span class="me-badge">Moi</span>` : "";
-
         const canSeeOtherPreds = started || Boolean(currentUser && currentUser.isAdmin) || isMe;
 
-        let pronoCellHtml = "";
+        let pronoCellHtml = "-";
         if (!canSeeOtherPreds) {
           pronoCellHtml = `<span class="prono-hidden">${m.hasPred ? "Enregistré (masqué)" : "-"}</span>`;
-        } else if (matchObj && matchObj.finished) {
+        } else if (matchObj.finished) {
           const gain = m.gain || 0;
           const gainHtml = gain > 0
             ? `<span class="gain-pos">(+${gain} ${ptsWord(gain)})</span>`
@@ -2296,7 +1264,6 @@
         if (isMe) tr.classList.add("row-me");
 
         const posDisplay = m.showPos ? `${m.showPos}${arrowHtml}` : "";
-
         tr.innerHTML = `
           <td class="pos-cell">${posDisplay}</td>
           <td><span class="member-name">${medalHtml}${m.name}</span>${cupsHtml}${tenantHtml}${meBadge}</td>
@@ -2307,44 +1274,222 @@
       });
     }
 
+    function renderMatchNow(matchId) {
+      populateScoreSelects();
+      const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
+      if (!m) return;
+      currentMatchId = m.id;
+      populateMatchSelect();
+
+      document.getElementById("match-title").textContent = `Pronostic n° ${m.num} - ${m.home} vs ${m.away}`;
+      document.getElementById("match-sub").textContent = `${m.dayName ? m.dayName + " " : ""}${m.date}${m.time ? " - " + m.time : ""}`;
+      document.getElementById("match-meta").textContent = `${m.stadium || ""}${m.finished ? " • Score final : " + m.fh + " - " + m.fa : ""}`;
+
+      const predBox = document.getElementById("pred-box");
+      const userPredEl = document.getElementById("user-prono-line");
+      const started = isMatchStarted(m);
+
+      if (!m.finished && !started && currentUser && !currentUser.isAdmin) {
+        predBox.classList.remove("hidden");
+        document.getElementById("lbl-home").textContent = m.home;
+        document.getElementById("lbl-away").textContent = m.away;
+        const existing = (remoteData.preds[m.id] && remoteData.preds[m.id][currentUser.code]) || null;
+        document.getElementById("pred-h").value = existing ? String(existing.h) : "";
+        document.getElementById("pred-a").value = existing ? String(existing.a) : "";
+      } else {
+        predBox.classList.add("hidden");
+      }
+
+      if (!currentUser || currentUser.isAdmin) {
+        userPredEl.textContent = "";
+      } else {
+        const entry = getMemberMatchEntry(currentUser, m);
+        userPredEl.textContent = `Ton Pronostic : ${m.home} ${entry.pronoStr} ${m.away}`;
+      }
+
+      renderLeaderboard(m);
+    }
+
+    window.showMatch = function(matchId) {
+      renderMatchNow(matchId);
+    };
+
+    window.savePred = function() {
+      const okEl = document.getElementById("pred-ok");
+      if (!currentUser || currentUser.isAdmin) return;
+      const m = window.MATCHES.find(x => x.id === currentMatchId);
+      if (!m || isMatchStarted(m)) return;
+      const hVal = document.getElementById("pred-h").value;
+      const aVal = document.getElementById("pred-a").value;
+      if (hVal === "" || aVal === "") {
+        if (okEl) okEl.textContent = "Merci de choisir les deux scores.";
+        return;
+      }
+      if (!remoteData.preds[m.id]) remoteData.preds[m.id] = {};
+      remoteData.preds[m.id][currentUser.code] = { h: Number(hVal), a: Number(aVal) };
+      renderMatchNow(m.id);
+      if (okEl) okEl.textContent = "PRONO ENREGISTRÉ";
+    };
+
+    function prepareAdminFormDefaults() {
+      const nextOpen = window.MATCHES.find(m => !m.finished) || window.MATCHES[window.MATCHES.length - 1];
+      if (!nextOpen) return;
+      document.getElementById("adm-num").value = nextOpen.num;
+      document.getElementById("adm-comp").value = nextOpen.comp || "Liga";
+      document.getElementById("adm-home").value = nextOpen.home || "";
+      document.getElementById("adm-away").value = nextOpen.away || "";
+      document.getElementById("adm-date").value = nextOpen.date || "";
+      document.getElementById("adm-time").value = nextOpen.time || "";
+      document.getElementById("adm-stadium").value = nextOpen.stadium || "";
+      document.getElementById("adm-finished").value = nextOpen.finished ? "true" : "false";
+      document.getElementById("adm-fh").value = nextOpen.fh !== null && nextOpen.fh !== undefined ? nextOpen.fh : "";
+      document.getElementById("adm-fa").value = nextOpen.fa !== null && nextOpen.fa !== undefined ? nextOpen.fa : "";
+    }
+
+    window.saveAdminMatch = function() {
+      const numVal = Number(document.getElementById("adm-num").value);
+      const m = window.MATCHES.find(x => Number(x.num) === numVal);
+      const msgEl = document.getElementById("adm-msg");
+      if (!m) {
+        if (msgEl) msgEl.textContent = "Match introuvable.";
+        return;
+      }
+      m.comp = document.getElementById("adm-comp").value.trim() || m.comp;
+      m.home = document.getElementById("adm-home").value.trim() || m.home;
+      m.away = document.getElementById("adm-away").value.trim() || m.away;
+      m.date = document.getElementById("adm-date").value.trim() || m.date;
+      m.time = document.getElementById("adm-time").value.trim();
+      m.stadium = document.getElementById("adm-stadium").value.trim();
+      m.finished = document.getElementById("adm-finished").value === "true";
+      const fhRaw = document.getElementById("adm-fh").value;
+      const faRaw = document.getElementById("adm-fa").value;
+      m.fh = fhRaw === "" ? null : Number(fhRaw);
+      m.fa = faRaw === "" ? null : Number(faRaw);
+      if (m.finished) m.started = true;
+      renderMatchNow(m.id);
+      if (msgEl) msgEl.textContent = `Match n° ${m.num} mis à jour.`;
+    };
+
+    window.addNewMatchFromAdmin = function() {
+      const numVal = Number(document.getElementById("adm-num").value);
+      const msgEl = document.getElementById("adm-msg");
+      if (!numVal) return;
+      let m = window.MATCHES.find(x => Number(x.num) === numVal);
+      if (!m) {
+        m = { id: `m${numVal}`, num: numVal, started: false, finished: false, fh: null, fa: null };
+        window.MATCHES.push(m);
+      }
+      m.comp = document.getElementById("adm-comp").value.trim() || "Liga";
+      m.home = document.getElementById("adm-home").value.trim() || "ATHLETIC CLUB";
+      m.away = document.getElementById("adm-away").value.trim() || "ADVERSAIRE";
+      m.date = document.getElementById("adm-date").value.trim() || "";
+      m.time = document.getElementById("adm-time").value.trim() || "";
+      m.stadium = document.getElementById("adm-stadium").value.trim() || "";
+      m.finished = document.getElementById("adm-finished").value === "true";
+      const fhRaw = document.getElementById("adm-fh").value;
+      const faRaw = document.getElementById("adm-fa").value;
+      m.fh = fhRaw === "" ? null : Number(fhRaw);
+      m.fa = faRaw === "" ? null : Number(faRaw);
+      renderMatchNow(m.id);
+      if (msgEl) msgEl.textContent = `Match n° ${m.num} enregistré.`;
+    };
+
     function renderPalm() {
-      const grid = document.getElementById("palm-grid");
-      grid.innerHTML = "";
-
-      window.PALM.forEach(saison => {
-        const card = document.createElement("div");
-        card.className = "palm-card";
-
-        const rowsHtml = saison.podium.map(step => {
-          const isFirst = (step.rank === "1er");
-          const rowClass = isFirst ? "palm-row palm-row-first" : "palm-row";
-          const rankClass = isFirst ? "palm-rank-1" : "palm-rank-other";
-          const namesHtml = isFirst
-            ? step.names
-                .map(n => `<span class="palm-name-1">${n.toUpperCase()}</span><span class="palm-icon-1" title="1er">🏆</span>`)
-                .join(" • ")
-            : step.names
-                .map(n => `<span class="palm-name-other">${n}</span>`)
-                .join(" • ");
-
-          return `
-            <div class="${rowClass}">
-              <span class="${rankClass}">${step.rank}</span>
-              <span class="palm-names">${namesHtml}</span>
-            </div>
-          `;
-        }).join("");
-
-        card.innerHTML = `
-          <div class="palm-head">
-            <span>${saison.title}</span>
-          </div>
-          <div class="palm-rows">${rowsHtml}</div>
-        `;
-        grid.appendChild(card);
+      const listEl = document.getElementById("palm-list");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      (window.PALM || []).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "palm-row";
+        const podHtml = (item.podium || [])
+          .map(p => `<div><strong>${p.rank}</strong> : ${(p.names || []).join(", ")}</div>`)
+          .join("");
+        div.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">${item.title || ""}</div>${podHtml}`;
+        listEl.appendChild(div);
       });
     }
 
+    window.switchTab = function(tab) {
+      document.getElementById("tab-pronos").classList.toggle("active", tab === "pronos");
+      document.getElementById("tab-palm").classList.toggle("active", tab === "palm");
+      document.getElementById("view-pronos").classList.toggle("hidden", tab !== "pronos");
+      document.getElementById("view-palm").classList.toggle("hidden", tab !== "palm");
+    };
+
+    window.doLogin = function() {
+      const errEl = document.getElementById("login-err");
+      if (errEl) errEl.textContent = "";
+      const raw = String(document.getElementById("code-in").value || "").trim().toUpperCase();
+      if (!raw) {
+        if (errEl) errEl.textContent = "Merci de saisir un code.";
+        return;
+      }
+
+      if (raw === "ADMIN-PENA") {
+        currentUser = { code: "ADMIN-PENA", name: "Administrateur Peña", isAdmin: true };
+      } else {
+        const found = window.MEMBERS.find(m => String(m.code || "").trim().toUpperCase() === raw);
+        if (!found) {
+          if (errEl) errEl.textContent = `Code "${raw}" non trouvé.`;
+          return;
+        }
+        currentUser = { ...found, isAdmin: false };
+      }
+
+      currentMatchId = getDefaultMatchId();
+      document.getElementById("sec-login").classList.add("hidden");
+      document.getElementById("member-logo").classList.remove("hidden");
+      document.getElementById("aupa-banner").classList.remove("hidden");
+      document.getElementById("nav").classList.remove("hidden");
+      document.getElementById("view-pronos").classList.remove("hidden");
+      document.getElementById("admin-match-panel").classList.toggle("hidden", !currentUser.isAdmin);
+
+      if (currentUser.isAdmin) {
+        prepareAdminFormDefaults();
+      }
+
+      const heading = currentUser.isAdmin ? "AUPA ADMIN !" : `AUPA ${getFirstName(currentUser.name).toUpperCase()} !`;
+      document.getElementById("aupa-heading").textContent = heading;
+      document.getElementById("aupa-sub").textContent = currentUser.isAdmin
+        ? "Mode administrateur actif"
+        : `Code : ${currentUser.code}`;
+
+      const latestFinished = [...window.MATCHES].filter(m => m.finished).sort((a, b) => Number(b.num) - Number(a.num))[0];
+      const standing = computeStandingsForMatch(latestFinished);
+      const userRow = standing.rows.find(r => r.code === currentUser.code);
+      const pts = userRow ? userRow.calcPoints : 0;
+      document.getElementById("aupa-stats").textContent = currentUser.isAdmin
+        ? `${window.MEMBERS.length} joueurs`
+        : `${pts} ${ptsWord(pts)}`;
+
+      renderPalm();
+      renderMatchNow(currentMatchId);
+    };
+
+    window.doLogout = function() {
+      currentUser = null;
+      document.getElementById("code-in").value = "";
+      document.getElementById("login-err").textContent = "";
+      document.getElementById("sec-login").classList.remove("hidden");
+      document.getElementById("member-logo").classList.add("hidden");
+      document.getElementById("aupa-banner").classList.add("hidden");
+      document.getElementById("admin-match-panel").classList.add("hidden");
+      document.getElementById("nav").classList.add("hidden");
+      document.getElementById("view-pronos").classList.add("hidden");
+      document.getElementById("view-palm").classList.add("hidden");
+    };
+
+    (function() {
+      const codeInput = document.getElementById("code-in");
+      if (codeInput) {
+        codeInput.addEventListener("keydown", function(e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            window.doLogin();
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
