@@ -1015,7 +1015,7 @@
       if (!comp) return false;
       const normalized = String(comp)
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .trim();
       return (
@@ -1421,13 +1421,13 @@
 
 
     function getDefaultMatchId() {
-  const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
-  const nextOpen = sorted.find(m => !m.finished && !m.started);
-  if (nextOpen) return nextOpen.id;
-  const anyNotFinished = sorted.find(m => !m.finished);
-  if (anyNotFinished) return anyNotFinished.id;
-  return sorted.length > 0 ? sorted[sorted.length - 1].id : "m16";
-}
+      const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
+      const nextOpen = sorted.find(m => !m.finished && !m.started);
+      if (nextOpen) return nextOpen.id;
+      const anyNotFinished = sorted.find(m => !m.finished);
+      if (anyNotFinished) return anyNotFinished.id;
+      return sorted.length > 0 ? sorted[sorted.length - 1].id : "m16";
+    }
 
     let currentUser = null;
     let currentMatchId = getDefaultMatchId();
