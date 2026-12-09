@@ -784,10 +784,10 @@
     <section id="sec-login" class="card">
       <h1 style="margin: 0 0 8px; font-size: 1.35rem;">Connexion joueur</h1>
       <p class="muted" style="margin: 0;">Saisis ton code membre pour accéder aux pronostics et au classement.</p>
-      <div class="login-row">
-        <input id="code-in" type="text" placeholder="Code membre" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();window.doLogin();}" />
-        <button type="button" class="btn-red" onclick="window.doLogin()">Entrer</button>
-      </div>
+      <form class="login-row" onsubmit="event.preventDefault(); window.doLogin();">
+        <input id="code-in" type="text" placeholder="Code membre" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        <button id="btn-login" type="submit" class="btn-red">Entrer</button>
+      </form>
       <div id="login-err" class="err"></div>
     </section>
 
@@ -1015,7 +1015,7 @@
       if (!comp) return false;
       const normalized = String(comp)
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .trim();
       return (
@@ -1312,7 +1312,7 @@
       { code: "PIERRE-27", name: "LEGRAS Peio", cups: 0, isTenant: false, prono13: "-", prono14: "-" }
     ];
 
-    // Matchs 1 à 15 terminés + Matchs 16, 17 & 18 ouverts
+    // Matchs 1 à 17 terminés (dont m16 ATHLETIC CLUB 1-1 REAL MADRID et m17 RAYO VALLECANO 0-5 ATHLETIC CLUB) + Matchs 18 & 19 ouverts
     window.MATCHES = [
       { id: "m1", num: 1, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "SEVILLA FC", finished: true, started: true, fh: 1, fa: 3 },
       { id: "m2", num: 2, comp: "Liga", dayName: "", date: "Saison 2026/27", time: "", stadium: "Extérieur", home: "BARCELONA", away: "ATHLETIC CLUB", finished: true, started: true, fh: 2, fa: 0 },
@@ -1329,11 +1329,12 @@
       { id: "m13", num: 13, comp: "Liga", dayName: "Vendredi", date: "20 Novembre 2026", time: "21:00", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "RCD ESPANYOL", finished: true, started: true, fh: 0, fa: 1 },
       { id: "m14", num: 14, comp: "Liga", dayName: "Samedi", date: "28 Novembre 2026", time: "16:15", stadium: "La Rosaleda - Malaga", home: "MALAGA CF", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-11-28T16:15:00+01:00", fh: 3, fa: 4 },
       { id: "m15", num: 15, comp: "Kopa", dayName: "Mardi", date: "01 Décembre 2026", time: "21:00", stadium: "Los Pajaritos - Soria", home: "CD NUMANCIA", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-12-01T21:00:00+01:00", fh: 0, fa: 2 },
-      { id: "m16", num: 16, comp: "Liga", dayName: "Dimanche", date: "6 Décembre 2026", time: "16:15", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL MADRID", finished: false, started: false, kickoffIso: "2026-12-06T16:15:00+01:00", fh: 1, fa: 1 },
-      { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre 2026", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-09T20:00:00+01:00", fh: 0, fa: 5 },
+      { id: "m16", num: 16, comp: "Liga", dayName: "Dimanche", date: "6 Décembre 2026", time: "16:15", stadium: "San Mamés - Bilbao", home: "ATHLETIC CLUB", away: "REAL MADRID", finished: true, started: true, kickoffIso: "2026-12-06T16:15:00+01:00", fh: 1, fa: 1 },
+      { id: "m17", num: 17, comp: "Liga", dayName: "Mercredi", date: "09 Décembre 2026", time: "20:00", stadium: "Vallecas - Madrid", home: "RAYO VALLECANO", away: "ATHLETIC CLUB", finished: true, started: true, kickoffIso: "2026-12-09T20:00:00+01:00", fh: 0, fa: 5 },
       { id: "m18", num: 18, comp: "Liga", dayName: "Dimanche", date: "13 Décembre 2026", time: "16:15", stadium: "Riazor - A Coruña", home: "RC DEPORTIVO", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-13T16:15:00+01:00", fh: null, fa: null },
       { id: "m19", num: 19, comp: "Kopa", dayName: "Jeudi", date: "17 Décembre 2026", time: "21:00", stadium: "Nuevo Los Cármenes - Granada", home: "GRANADA CF", away: "ATHLETIC CLUB", finished: false, started: false, kickoffIso: "2026-12-17T21:00:00+01:00", fh: null, fa: null }
     ];
+
     // Palmarès : les 3 premiers de chaque saison (de 2025/26 à 2016/17)
     window.PALM = [
       {
@@ -1418,6 +1419,7 @@
       }
     ];
 
+
     function getDefaultMatchId() {
       const sorted = [...window.MATCHES].sort((a, b) => a.num - b.num);
       const nextOpen = sorted.find(m => !m.finished);
@@ -1465,6 +1467,14 @@
       if (!fullName) return "";
       const parts = fullName.trim().split(/\s+/);
       return parts[parts.length - 1];
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function formatMatchOptionLabel(m) {
@@ -1805,11 +1815,21 @@
       return `${cleanBase}/preds/${encodeURIComponent(matchId)}/${encodeURIComponent(memberCode)}.json`;
     }
 
+    function getPostCommentsUrl(postId) {
+      if (!window.DB_URL) return "";
+      const cleanBase = String(window.DB_URL).replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+      return `${cleanBase}/comments/${encodeURIComponent(postId)}.json`;
+    }
+
     async function loadRemoteData() {
       if (!window.DB_URL) return;
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
       try {
         const sep = window.DB_URL.includes("?") ? "&" : "?";
-        const res = await fetch(window.DB_URL + sep + "_ts=" + Date.now(), { cache: "no-store" });
+        const opts = { cache: "no-store" };
+        if (controller) opts.signal = controller.signal;
+        const res = await fetch(window.DB_URL + sep + "_ts=" + Date.now(), opts);
         if (res.ok) {
           const json = await res.json();
           if (json && typeof json === "object") {
@@ -1822,7 +1842,9 @@
           }
         }
       } catch (e) {
-        console.warn("Erreur lecture base :", e);
+        console.warn("Erreur ou délai dépassé lecture base :", e);
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 
@@ -1853,6 +1875,7 @@
       }
     }
 
+
     window.setTab = function(tab) {
       window.clearPredStatus();
       const isPronos = (tab !== "palm");
@@ -1875,66 +1898,69 @@
     window.doLogin = async function() {
       const inputEl = document.getElementById("code-in");
       const errEl = document.getElementById("login-err");
-      window.clearPredStatus();
-      const raw = (inputEl ? inputEl.value : "").trim().toUpperCase();
-      if (errEl) errEl.textContent = "";
+      try {
+        window.clearPredStatus();
+        const raw = (inputEl ? inputEl.value : "").trim().toUpperCase();
+        if (errEl) errEl.textContent = "";
 
-      if (!raw) {
-        if (errEl) errEl.textContent = "Merci de saisir un code.";
-        return;
-      }
-
-      if (raw === "ADMIN-PENA") {
-        currentUser = { code: "ADMIN-PENA", name: "Administrateur Peña", points: 0, isAdmin: true };
-      } else {
-        const found = window.MEMBERS.find(m => String(m.code || "").trim().toUpperCase() === raw);
-        if (!found) {
-          if (errEl) errEl.textContent = `Code "${raw}" non trouvé.`;
+        if (!raw) {
+          if (errEl) errEl.textContent = "Merci de saisir un code.";
           return;
         }
-        currentUser = { ...found, isAdmin: false };
+
+        if (raw === "ADMIN-PENA") {
+          currentUser = { code: "ADMIN-PENA", name: "Administrateur Peña", points: 0, isAdmin: true };
+        } else {
+          const found = window.MEMBERS.find(m => String(m.code || "").trim().toUpperCase() === raw);
+          if (!found) {
+            if (errEl) errEl.textContent = `Code "${raw}" non trouvé.`;
+            return;
+          }
+          currentUser = { ...found, isAdmin: false };
+        }
+
+        currentMatchId = getDefaultMatchId();
+
+        document.getElementById("sec-login").classList.add("hidden");
+        document.getElementById("member-logo").classList.remove("hidden");
+        document.getElementById("aupa-banner").classList.remove("hidden");
+        document.getElementById("nav").classList.remove("hidden");
+        document.getElementById("view-pronos").classList.remove("hidden");
+
+        const adminPanel = document.getElementById("admin-match-panel");
+        if (adminPanel) {
+          adminPanel.classList.toggle("hidden", !currentUser.isAdmin);
+        }
+        if (currentUser.isAdmin) {
+          prepareAdminFormDefaults();
+          refreshAdminExportArea();
+        }
+
+        const firstName = currentUser.isAdmin ? "ADMIN" : getFirstName(currentUser.name).toUpperCase();
+        document.getElementById("aupa-heading").textContent = `AUPA ${firstName} !`;
+        document.getElementById("aupa-sub").textContent = currentUser.isAdmin
+          ? "Mode administrateur actif"
+          : `Code : ${currentUser.code}`;
+
+        const latestFinishedMatch = [...window.MATCHES]
+          .filter(m => m.finished)
+          .sort((a, b) => b.num - a.num)[0] || window.MATCHES[0];
+        const latestStanding = computeStandingsForMatch(latestFinishedMatch);
+        const userRow = latestStanding.rows.find(r => r.code === currentUser.code);
+        const displayPts = userRow ? userRow.calcPoints : 0;
+
+        document.getElementById("aupa-stats").textContent = currentUser.isAdmin
+          ? `${window.MEMBERS.length} joueurs`
+          : `${displayPts} ${ptsWord(displayPts)}`;
+
+        populateMatchSelect();
+        renderPalm();
+        await window.showMatch(currentMatchId);
+        window.clearPredStatus();
+      } catch (err) {
+        console.error("Erreur connexion :", err);
+        if (errEl) errEl.textContent = "Erreur lors de la connexion : " + (err && err.message ? err.message : err);
       }
-
-      await loadRemoteData();
-
-      currentMatchId = getDefaultMatchId();
-
-      document.getElementById("sec-login").classList.add("hidden");
-      document.getElementById("member-logo").classList.remove("hidden");
-      document.getElementById("aupa-banner").classList.remove("hidden");
-      document.getElementById("nav").classList.remove("hidden");
-      document.getElementById("view-pronos").classList.remove("hidden");
-
-      const adminPanel = document.getElementById("admin-match-panel");
-      if (adminPanel) {
-        adminPanel.classList.toggle("hidden", !currentUser.isAdmin);
-      }
-      if (currentUser.isAdmin) {
-        prepareAdminFormDefaults();
-        refreshAdminExportArea();
-      }
-
-      const firstName = currentUser.isAdmin ? "ADMIN" : getFirstName(currentUser.name).toUpperCase();
-      document.getElementById("aupa-heading").textContent = `AUPA ${firstName} !`;
-      document.getElementById("aupa-sub").textContent = currentUser.isAdmin
-        ? "Mode administrateur actif"
-        : `Code : ${currentUser.code}`;
-
-      const latestFinishedMatch = [...window.MATCHES]
-        .filter(m => m.finished)
-        .sort((a, b) => b.num - a.num)[0] || window.MATCHES[0];
-      const latestStanding = computeStandingsForMatch(latestFinishedMatch);
-      const userRow = latestStanding.rows.find(r => r.code === currentUser.code);
-      const displayPts = userRow ? userRow.calcPoints : 0;
-
-      document.getElementById("aupa-stats").textContent = currentUser.isAdmin
-        ? `${window.MEMBERS.length} joueurs`
-        : `${displayPts} ${ptsWord(displayPts)}`;
-
-      populateMatchSelect();
-      await window.showMatch(currentMatchId);
-      window.clearPredStatus();
-      renderPalm();
     };
 
     window.doLogout = function() {
@@ -1964,10 +1990,8 @@
       sel.value = currentMatchId;
     }
 
-    window.showMatch = async function(matchId) {
+    function renderMatchNow(matchId) {
       currentMatchId = matchId;
-      window.clearPredStatus();
-      await loadRemoteData();
       window.clearPredStatus();
 
       const m = window.MATCHES.find(x => x.id === matchId) || window.MATCHES[0];
@@ -2069,6 +2093,15 @@
 
       renderLeaderboard(m);
       window.clearPredStatus();
+    };
+
+
+    window.showMatch = async function(matchId) {
+      renderMatchNow(matchId);
+      await loadRemoteData();
+      if (currentMatchId === matchId) {
+        renderMatchNow(matchId);
+      }
     };
 
     window.savePred = async function() {
@@ -2207,7 +2240,7 @@
         grid.appendChild(card);
       });
     }
+
   </script>
 </body>
 </html>
-```[cite: 5]
