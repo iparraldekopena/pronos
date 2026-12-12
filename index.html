@@ -1309,8 +1309,9 @@
 
       renderLeaderboard(m);
     }
-
     window.showMatch = function(matchId) {
+      const okEl = document.getElementById("pred-ok");
+      if (okEl) okEl.textContent = "";
       renderMatchNow(matchId);
     };
 
