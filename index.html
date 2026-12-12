@@ -1280,6 +1280,8 @@
       if (!m) return;
       currentMatchId = m.id;
       populateMatchSelect();
+      const okEl = document.getElementById("pred-ok");
+      if (okEl) okEl.textContent = "";
 
       document.getElementById("match-title").textContent = `Pronostic n° ${m.num} - ${m.home} vs ${m.away}`;
       document.getElementById("match-sub").textContent = `${m.dayName ? m.dayName + " " : ""}${m.date}${m.time ? " - " + m.time : ""}`;
