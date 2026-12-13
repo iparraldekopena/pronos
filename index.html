@@ -1307,11 +1307,7 @@ if (!kopaWarnEl) {
   kopaWarnEl.style.fontSize = "13px";
   kopaWarnEl.style.color = "#facc15";
   kopaWarnEl.style.textAlign = "center";
-  const awayInput = document.getElementById("pred-a");
-  const parentRow = awayInput ? awayInput.parentElement : predBox;
-  if (parentRow && parentRow.parentNode) {
-    parentRow.parentNode.insertBefore(kopaWarnEl, parentRow.nextSibling);
-  }
+ predBox.appendChild(kopaWarnEl);
 }
 kopaWarnEl.textContent = m.comp === "Kopa"
   ? "Attention : seul le score à la fin du temps réglementaire est retenu."
