@@ -1306,29 +1306,6 @@
     } else {
       predBox.classList.add("hidden");
     }
- (!m.finished && !started && currentUser && !currentUser.isAdmin) {
-        predBox.classList.remove("hidden");
-        document.getElementById("lbl-home").textContent = m.home;
-        document.getElementById("lbl-away").textContent = m.away;
-        const existing = (remoteData.preds[m.id] && remoteData.preds[m.id][currentUser.code]) || null;
-        document.getElementById("pred-h").value = existing ? String(existing.h) : "";
-        document.getElementById("pred-a").value = existing ? String(existing.a) : "";
-        let kopaWarnEl = document.getElementById("kopa-warn");
-if (!kopaWarnEl) {
-  kopaWarnEl = document.createElement("div");
-  kopaWarnEl.id = "kopa-warn";
-  kopaWarnEl.style.marginTop = "10px";
-  kopaWarnEl.style.fontSize = "13px";
-  kopaWarnEl.style.color = "#facc15";
-  kopaWarnEl.style.textAlign = "center";
- predBox.appendChild(kopaWarnEl);
-}
-kopaWarnEl.textContent = m.comp === "Kopa"
-  ? "Attention : seul le score à la fin du temps réglementaire est retenu."
-  : "";
-      } else {
-        predBox.classList.add("hidden");
-      }
 
       if (!currentUser || currentUser.isAdmin) {
         userPredEl.textContent = "";
