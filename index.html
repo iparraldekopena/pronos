@@ -1318,9 +1318,7 @@
       const existing = (remoteData.preds[m.id] && remoteData.preds[m.id][currentUser.code]) || null;
       document.getElementById("pred-h").value = existing ? String(existing.h) : "";
       document.getElementById("pred-a").value = existing ? String(existing.a) : "";
-      document.getElementById("kopa-warn").textContent = m.comp === "Kopa"
-        ? "Attention : seul le score à la fin du temps réglementaire est retenu."
-        : "";
+      
     } else {
       predBox.classList.add("hidden");
     }
@@ -1333,6 +1331,12 @@
       }
 
       renderLeaderboard(m);
+      const kopaEl = document.getElementById("kopa-warn");
+if (kopaEl) {
+  kopaEl.textContent = m.comp === "Kopa"
+    ? "Attention : seul le score à la fin du temps réglementaire est retenu."
+    : "";
+}
     }
     window.showMatch = function(matchId) {
       const okEl = document.getElementById("pred-ok");
